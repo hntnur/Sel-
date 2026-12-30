@@ -4,284 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#edf3ec">
-<title>Sünger Şehir | Akıllı Su Yönetimi</title>
+<title>Sünger Şehir | Sel Farkındalık Projesi</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
-  --bg:#f3f6f1;
-  --white:#ffffff;
-  --green:#527e64;
-  --dark:#294638;
-  --muted:#6d7d72;
-  --gold:#b58b43;
-  --border:#d9e3d9;
-  --pale:#e8f0e8;
+  --green: #24775d;
+  --dark: #174c3e;
+  --light: #eaf5ef;
+  --blue: #eaf3f8;
+  --text: #263b35;
+  --muted: #64756f;
+  --white: #ffffff;
 }
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--dark);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f8f6;
+  color: var(--text);
+  line-height: 1.65;
 }
 
 header {
-  padding:65px 8%;
-  background:linear-gradient(130deg,#dcebe0,#edf3e9 65%,#d3e5d8);
-  border-bottom:1px solid var(--border);
-}
-
-.eyebrow {
-  color:#94743c;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
+  background: linear-gradient(120deg, #174c3e, #32866b);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
 }
 
 header h1 {
-  margin:15px 0;
-  color:#254b39;
-  font-size:clamp(38px,6vw,62px);
-  line-height:1.15;
+  font-size: 38px;
+  margin: 0 0 12px;
 }
 
 header p {
-  max-width:740px;
-  color:#526b5b;
-  font-size:17px;
+  max-width: 750px;
+  margin: auto;
+  font-size: 17px;
 }
 
 nav {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  display:flex;
-  gap:22px;
-  overflow-x:auto;
-  padding:14px 5%;
-  background:#fff;
-  border-bottom:1px solid var(--border);
-  box-shadow:0 2px 8px #2946380d;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 10px #00000012;
 }
 
 nav a {
-  color:#365344;
-  text-decoration:none;
-  white-space:nowrap;
-  font-size:13px;
-  font-weight:bold;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 7px;
 }
 
-nav a:hover {color:var(--gold)}
+nav a:hover {
+  background: var(--light);
+}
 
 main {
-  max-width:1150px;
-  margin:auto;
-  padding:20px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
 }
 
 section {
-  padding:45px 0;
-  border-bottom:1px solid var(--border);
-  scroll-margin-top:65px;
+  background: white;
+  margin: 25px 0;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #183e3010;
 }
 
 h2 {
-  margin:0 0 8px;
-  color:#294b39;
-  font-size:29px;
+  color: var(--dark);
+  margin-top: 0;
+  font-size: 25px;
 }
 
-h3 {color:var(--green)}
-
-.subtitle {
-  margin:0 0 25px;
-  color:var(--muted);
+h3 {
+  color: var(--green);
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
+p {
+  margin: 10px 0;
 }
 
-.card,.question {
-  padding:21px;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:12px;
-  box-shadow:0 3px 12px #2946380b;
+.hero-box {
+  background: var(--light);
+  border-left: 5px solid var(--green);
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 20px;
 }
 
-.card h3 {margin-top:0}
-.card p {margin-bottom:0}
-
-.small {
-  color:var(--muted);
-  font-size:13px;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-label {
-  display:block;
-  font-size:14px;
-  font-weight:bold;
+.card {
+  background: #f3f8f5;
+  padding: 18px;
+  border-radius: 11px;
+  border: 1px solid #e0ece5;
 }
 
-input[type=text] {
-  width:100%;
-  padding:12px;
-  margin:7px 0 15px;
-  border:1px solid #cbd9ce;
-  border-radius:7px;
-  background:#fff;
-  color:#294638;
-  font-size:15px;
+.card h3 {
+  margin-top: 0;
 }
 
 button {
-  padding:12px 19px;
-  border:0;
-  border-radius:7px;
-  background:#5c9272;
-  color:white;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 12px;
 }
 
-button:hover {background:#47785c}
-button:disabled {opacity:.55;cursor:wait}
-
-#map {
-  width:100%;
-  height:480px;
-  margin-top:18px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#e5eee6;
-  z-index:1;
+button:hover {
+  background: var(--dark);
 }
 
-.result {
-  display:none;
-  margin-top:18px;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:#e8f0e8;
-  color:#294b39;
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd9d1;
+  border-radius: 8px;
+  font-size: 15px;
+  margin: 5px 0 12px;
 }
 
-.result h3 {margin-top:0}
-
-.result ul {
-  padding-left:22px;
-}
-
-.result li {margin:7px 0}
-
-.result .result-score {
-  font-size:26px;
-  font-weight:bold;
-  color:#47785c;
-}
-
-.notice {
-  margin-top:18px;
-  padding:17px;
-  border-left:3px solid var(--gold);
-  border-radius:5px;
-  background:#e9f1e8;
-  color:#405b49;
-  font-size:14px;
-}
-
-.notice p {margin:7px 0}
-
-.legend {
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  margin:15px 0;
-}
-
-.legend-item {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#405b49;
-  font-size:13px;
-}
-
-.dot {
-  width:15px;
-  height:15px;
-  border-radius:3px;
-  display:inline-block;
+label {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
 }
 
 .question {
-  margin:13px 0;
+  background: #f7faf8;
+  border: 1px solid #e1ebe5;
+  padding: 17px;
+  border-radius: 10px;
+  margin: 15px 0;
 }
 
-.question p {
-  margin:0 0 12px;
-  font-weight:bold;
+.result {
+  display: none;
+  background: var(--light);
+  border-left: 5px solid var(--green);
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 8px;
 }
 
-.answers {
-  display:flex;
-  flex-wrap:wrap;
-  gap:18px;
+#map {
+  height: 470px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #d6e1da;
+  margin-top: 18px;
+  background: #e8f0ed;
 }
 
-.answers label {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-weight:normal;
-  cursor:pointer;
+.map-search {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
 }
 
-.answers input,.quiz-option input {
-  accent-color:#5c9272;
+.map-search button {
+  margin: 5px 0 12px;
+  width: 100%;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f7faf8;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.color {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.note {
+  background: #fff8e8;
+  border-left: 4px solid #d69c35;
+  padding: 14px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+#mapStatus {
+  background: #f0f5f2;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 14px;
 }
 
 .quiz-option {
-  display:block;
-  margin:10px 0;
-  font-weight:normal;
-  cursor:pointer;
+  background: white;
+  border: 1px solid #dce7e0;
+  border-radius: 7px;
+  padding: 9px;
+  margin: 7px 0;
 }
-
-.quiz-option input {margin-right:8px}
-
-.feedback-item {
-  padding:13px 0;
-  border-bottom:1px solid #d2dfd4;
-}
-
-.feedback-item:last-child {border-bottom:0}
 
 footer {
-  padding:30px 15px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
+  background: #174c3e;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 35px;
 }
 
 @media(max-width:600px) {
-  header {padding:45px 7%}
-  main {padding:15px}
-  #map {height:390px}
-  nav {gap:15px}
+  header h1 {
+    font-size: 29px;
+  }
+
+  section {
+    padding: 19px;
+  }
+
+  #map {
+    height: 390px;
+  }
 }
 </style>
 </head>
@@ -289,16 +274,18 @@ footer {
 <body>
 
 <header>
-  <div class="eyebrow">SÜRDÜRÜLEBİLİR ŞEHİRCİLİK • SU YÖNETİMİ</div>
-  <h1>Sünger Şehir</h1>
-  <p>Yağmur suyunu bir sorun olmaktan çıkarıp doğal bir kaynağa dönüştüren şehir modeli. Suyu emen, depolayan ve yeniden kullanan şehirler için doğayla uyumlu bir yaklaşım.</p>
+  <h1>SÜNGER ŞEHİR</h1>
+  <p>
+    Yağmur suyunu bir sorun olmaktan çıkarıp doğal bir kaynağa dönüştüren
+    sürdürülebilir şehir yaklaşımı.
+  </p>
 </header>
 
 <nav>
   <a href="#proje">Proje</a>
-  <a href="#harita">Türkiye Haritası</a>
-  <a href="#anket">Risk Analizi</a>
-  <a href="#sistem">Nasıl Çalışır?</a>
+  <a href="#harita">Sel Risk Haritası</a>
+  <a href="#anket">Mahalle Değerlendirmesi</a>
+  <a href="#sistem">Sistem Nasıl Çalışır?</a>
   <a href="#karsilastirma">Karşılaştırma</a>
   <a href="#test">Bilgi Testi</a>
 </nav>
@@ -306,331 +293,506 @@ footer {
 <main>
 
 <section id="proje">
-  <h2>Şehirler suyu neden emmeli?</h2>
-  <p class="subtitle">Geleneksel şehirleşmeden doğayla uyumlu şehirleşmeye geçiş.</p>
+  <h2>Sünger Şehir Nedir?</h2>
 
-  <div class="grid">
+  <p>
+    Sünger şehir, yağmur suyunun mümkün olduğunca şehir içerisinde tutulmasını,
+    toprağa sızdırılmasını, depolanmasını ve yeniden kullanılmasını amaçlayan
+    sürdürülebilir şehir planlama yaklaşımıdır.
+  </p>
+
+  <p>
+    Geleneksel şehirlerde beton ve asfalt yüzeyler yağmur suyunun toprağa
+    ulaşmasını zorlaştırır. Yoğun yağışlarda su kısa sürede yüzeyde birikir
+    ve altyapı sistemleri üzerinde baskı oluşturur.
+  </p>
+
+  <div class="hero-box">
+    <strong>Projenin temel amacı:</strong>
+    Yağmur suyunu yalnızca uzaklaştırmak yerine toplamak, filtrelemek,
+    depolamak ve uygun koşullarda yeniden kullanmaktır.
+  </div>
+
+  <div class="cards">
     <div class="card">
-      <h3>Yağmur suyunu yönetmek</h3>
-      <p>Yoğun yağışlarda suyun yalnızca kanalizasyon sistemlerine yönlendirilmesi yerine toprağa sızması ve kontrollü şekilde depolanması hedeflenir.</p>
+      <h3>Su Yönetimi</h3>
+      <p>Yağmur suyunun kontrollü biçimde toplanmasını ve depolanmasını sağlar.</p>
     </div>
     <div class="card">
-      <h3>Taşkın etkisini azaltmak</h3>
-      <p>Geçirgen yüzeyler, yeşil alanlar ve yağmur bahçeleri yüzey akışını azaltmaya yardımcı olabilir.</p>
+      <h3>Doğal Alanlar</h3>
+      <p>Yeşil alanları ve geçirgen yüzeyleri artırarak suyun toprağa ulaşmasına yardımcı olur.</p>
     </div>
     <div class="card">
-      <h3>Suyu yeniden kullanmak</h3>
-      <p>Uygun şekilde filtrelenen ve kalite kontrolünden geçirilen yağmur suyu, sulama gibi amaçlarla yeniden kullanılabilir.</p>
+      <h3>Sel Önleme</h3>
+      <p>Yüzey akışını azaltarak yoğun yağışlarda oluşabilecek su birikimini sınırlandırmayı hedefler.</p>
     </div>
   </div>
 </section>
 
 <section id="harita">
-  <h2>Türkiye Sel Riski Haritası</h2>
-  <p class="subtitle">İl, ilçe veya mahalle arayarak konumunuzu harita üzerinde inceleyin.</p>
+  <h2>Türkiye Sel Risk Haritası</h2>
 
-  <div class="grid">
+  <p>
+    İncelemek istediğiniz il, ilçe veya mahalleyi arayarak harita üzerinde
+    konumunu görebilirsiniz. Resmî taşkın risk katmanı da haritaya eklenmiştir.
+  </p>
+
+  <div class="map-search">
     <div>
       <label for="city">İl</label>
-      <input type="text" id="city" list="cities" placeholder="Örn. Trabzon">
-      <datalist id="cities"></datalist>
+      <input type="text" id="city" placeholder="Örn. Trabzon">
     </div>
+
     <div>
       <label for="district">İlçe</label>
-      <input type="text" id="district" placeholder="Örn. Akçaabat">
+      <input type="text" id="district" placeholder="Örn. Ortahisar">
     </div>
+
     <div>
-      <label for="neighborhood">Mahalle / Köy</label>
-      <input type="text" id="neighborhood" placeholder="İsteğe bağlı">
+      <label for="neighborhood">Mahalle (isteğe bağlı)</label>
+      <input type="text" id="neighborhood" placeholder="Mahalle adı">
+    </div>
+
+    <div>
+      <button type="button" id="searchPlace">Konumu Haritada Göster</button>
     </div>
   </div>
-
-  <button id="searchPlace" type="button">Konumu Haritada Göster</button>
-  <p id="mapMessage" class="small">Harita yükleniyor...</p>
 
   <div id="map"></div>
-  <div id="locationResult" class="result"></div>
 
-  <h3>Risk haritası renk açıklaması</h3>
+  <div id="mapStatus">
+    Harita yükleniyor...
+  </div>
+
+  <h3>Harita Renklerinin Anlamı</h3>
+
   <div class="legend">
-    <div class="legend-item"><span class="dot" style="background:#ffebaf"></span>Çok düşük</div>
-    <div class="legend-item"><span class="dot" style="background:#ffaa00"></span>Düşük</div>
-    <div class="legend-item"><span class="dot" style="background:#a87000"></span>Orta</div>
-    <div class="legend-item"><span class="dot" style="background:#734c00"></span>Yüksek</div>
-    <div class="legend-item"><span class="dot" style="background:#732600"></span>Çok yüksek</div>
-    <div class="legend-item"><span class="dot" style="background:#8b52a3"></span>Diğer</div>
+    <div class="legend-item">
+      <span class="color" style="background:#8b52a3"></span>
+      Diğer
+    </div>
+    <div class="legend-item">
+      <span class="color" style="background:#ffebaf"></span>
+      Çok Düşük Risk
+    </div>
+    <div class="legend-item">
+      <span class="color" style="background:#ffaa00"></span>
+      Düşük Risk
+    </div>
+    <div class="legend-item">
+      <span class="color" style="background:#a87000"></span>
+      Orta Risk
+    </div>
+    <div class="legend-item">
+      <span class="color" style="background:#734c00"></span>
+      Yüksek Risk
+    </div>
+    <div class="legend-item">
+      <span class="color" style="background:#732600"></span>
+      Çok Yüksek Risk
+    </div>
   </div>
 
-  <div class="notice">
-    <strong>Harita hakkında</strong>
-    <p>Harita üzerindeki renkler resmî taşkın risk katmanındaki sınıfları temsil eder. Katman uzaklaştırılmış ölçekte görünmeyebilir.</p>
-    <p>Q100, yıllık aşılma olasılığı yüzde 1 olan taşkın senaryosudur. Taşkının kesin olarak 100 yılda bir gerçekleşeceği anlamına gelmez.</p>
-    <p>Bir konumda veri bulunmaması, o bölgenin düşük riskli olduğu anlamına gelmez. Resmî risk verisi tüm bölgeleri kapsamayabilir.</p>
+  <div class="note">
+    <strong>Önemli bilgi:</strong>
+    Haritadaki risk katmanı resmî taşkın verilerine dayanmaktadır.
+    Veri bulunmayan alanlar risksiz anlamına gelmez.
+    Q100, yıllık aşılma olasılığı %1 olan taşkın senaryosunu ifade eder.
+    Bu, taşkının kesin olarak 100 yılda bir gerçekleşeceği anlamına gelmez.
+    Harita tek başına güncel tehlike uyarısı veya kesin mahalle risk analizi değildir.
   </div>
-  <p class="small">Harita altlığı: OpenStreetMap. Risk verileri: Tarım ve Orman Bakanlığı Coğrafi Bilgi Sistemi.</p>
 </section>
 
 <section id="anket">
   <h2>Mahallem Ne Kadar Riskli?</h2>
-  <p class="subtitle">Mahallenizdeki çevresel koşulları değerlendirerek ön inceleme yapın.</p>
+
+  <p>
+    Aşağıdaki sorular, çevrenizde sel ve su birikmesi açısından dikkat
+    edilmesi gereken durumları fark etmenize yardımcı olur.
+  </p>
 
   <div class="question">
-    <p>1. Yoğun yağışlarda mahallenizin sokaklarında su birikmesi yaşanıyor mu?</p>
-    <div class="answers">
-      <label><input type="radio" name="q1" value="1"> Evet</label>
-      <label><input type="radio" name="q1" value="0"> Hayır</label>
-      <label><input type="radio" name="q1" value="u"> Bilmiyorum</label>
-    </div>
-  </div>
-
-  <div class="question">
-    <p>2. Mahallenizde yeşil alan ve suyu emebilen toprak yüzeyler yetersiz mi?</p>
-    <div class="answers">
-      <label><input type="radio" name="q2" value="1"> Evet</label>
-      <label><input type="radio" name="q2" value="0"> Hayır</label>
-      <label><input type="radio" name="q2" value="u"> Bilmiyorum</label>
-    </div>
+    <strong>1. Şiddetli yağışlarda mahallenizde su birikmesi yaşanıyor mu?</strong>
+    <label><input type="radio" name="survey1" value="yes"> Evet</label>
+    <label><input type="radio" name="survey1" value="no"> Hayır</label>
   </div>
 
   <div class="question">
-    <p>3. Yağmur suyu giderleri yoğun yağışlarda yetersiz kalıyor mu?</p>
-    <div class="answers">
-      <label><input type="radio" name="q3" value="1"> Evet</label>
-      <label><input type="radio" name="q3" value="0"> Hayır</label>
-      <label><input type="radio" name="q3" value="u"> Bilmiyorum</label>
-    </div>
+    <strong>2. Mahallenizde daha önce sel veya taşkın yaşandı mı?</strong>
+    <label><input type="radio" name="survey2" value="yes"> Evet</label>
+    <label><input type="radio" name="survey2" value="no"> Hayır</label>
   </div>
 
   <div class="question">
-    <p>4. Mahallenizde geçmişte sel veya su baskını yaşandı mı?</p>
-    <div class="answers">
-      <label><input type="radio" name="q4" value="1"> Evet</label>
-      <label><input type="radio" name="q4" value="0"> Hayır</label>
-      <label><input type="radio" name="q4" value="u"> Bilmiyorum</label>
-    </div>
+    <strong>3. Çevrenizde suyun toprağa geçmesini engelleyen geniş beton veya asfalt alanlar var mı?</strong>
+    <label><input type="radio" name="survey3" value="yes"> Evet</label>
+    <label><input type="radio" name="survey3" value="no"> Hayır</label>
   </div>
 
-  <button id="evaluateSurvey" type="button">Değerlendirmeyi Gör</button>
-  <div id="riskResult" class="result"></div>
-
-  <div class="notice">
-    Bu anket, kullanıcı yanıtlarına dayalı bilgilendirici bir ön değerlendirmedir. Resmî veya bilimsel taşkın risk ölçümü değildir.
+  <div class="question">
+    <strong>4. Yağmur suyu giderlerinde tıkanma veya yetersizlik gözlemliyor musunuz?</strong>
+    <label><input type="radio" name="survey4" value="yes"> Evet</label>
+    <label><input type="radio" name="survey4" value="no"> Hayır</label>
   </div>
+
+  <button type="button" id="surveyButton">Değerlendirmeyi Göster</button>
+
+  <div class="result" id="surveyResult"></div>
 </section>
 
 <section id="sistem">
-  <h2>Sünger Şehir Nasıl Çalışır?</h2>
-  <p class="subtitle">Yağmur suyunun toplanması, filtrelenmesi, depolanması ve yeniden kullanılması.</p>
+  <h2>Sünger Şehir Sistemi Nasıl Çalışır?</h2>
 
-  <div class="grid">
+  <p>
+    Projemizde yağmur suyunun şehir yüzeyinden başlayarak toplanması,
+    filtrelenmesi ve yeniden kullanılması hedeflenmektedir.
+  </p>
+
+  <div class="cards">
     <div class="card">
-      <h3>1. Geçirgen yüzey</h3>
-      <p>Yağmur suyu beton ve asfalt üzerinde birikmek yerine geçirgen zeminlerden aşağı süzülür.</p>
+      <h3>1. Geçirgen Yüzey</h3>
+      <p>Yağmur suyunun beton yüzeylerde birikmesi yerine toprağa ulaşmasına yardımcı olur.</p>
     </div>
+
     <div class="card">
-      <h3>2. Bitkiler ve yeşil alanlar</h3>
-      <p>Bitkiler ve toprak, yağmur suyunun tutulmasına ve yüzey akışının azaltılmasına yardımcı olur.</p>
+      <h3>2. Bitki ve Yeşil Alanlar</h3>
+      <p>Bitkiler yağmur suyunun tutulmasına, toprağın korunmasına ve yüzey akışının yavaşlamasına katkı sağlar.</p>
     </div>
+
     <div class="card">
-      <h3>3. Çakıl ve taş katmanı</h3>
-      <p>Zeminin altındaki çakıl ve taş katmanı suyun geçişini destekler ve geçici depolama alanı oluşturabilir.</p>
+      <h3>3. Çakıl ve Taş Katmanı</h3>
+      <p>Suyun süzülerek alt katmanlara ilerlemesine yardımcı olan geçirgen bir ortam oluşturur.</p>
     </div>
+
     <div class="card">
       <h3>4. Filtreleme</h3>
-      <p>Uygun filtre malzemeleri sudaki bazı katı parçacıkları tutabilir. Bu işlem tek başına suyu içilebilir hâle getirmez.</p>
+      <p>Su, depolanmadan önce uygun filtreleme aşamalarından geçirilir.</p>
     </div>
+
     <div class="card">
-      <h3>5. Yer altı su deposu</h3>
-      <p>Toplanan su uygun bir depoda biriktirilir. Depolama sistemi taşma ve bakım koşulları dikkate alınarak tasarlanmalıdır.</p>
+      <h3>5. Yer Altı Su Deposu</h3>
+      <p>Toplanan suyun kontrollü biçimde muhafaza edilmesini sağlar.</p>
     </div>
+
     <div class="card">
-      <h3>6. Yeniden kullanım</h3>
-      <p>Kalitesi kontrol edilen su, uygun koşullarda sera ve bahçe sulamasında kullanılabilir.</p>
+      <h3>6. Yeniden Kullanım</h3>
+      <p>Uygun kalite kontrolünden geçirilen su, sera ve bahçe sulamasında değerlendirilebilir.</p>
     </div>
   </div>
 
-  <div class="notice">
-    <strong>Proje modelinin temel amacı</strong>
-    <p>Yağmur suyunun doğrudan uzaklaştırılması yerine kontrollü şekilde tutulmasını ve yeniden değerlendirilmesini göstermektir.</p>
+  <div class="note">
+    Depolanan su doğrudan içme suyu olarak kullanılmamalıdır.
+    Yeniden kullanım amacı için suyun kalitesi ve uygunluğu kontrol edilmelidir.
   </div>
 </section>
 
 <section id="karsilastirma">
   <h2>Geleneksel Şehir ve Sünger Şehir</h2>
-  <p class="subtitle">İki farklı yağmur suyu yönetimi yaklaşımının karşılaştırılması.</p>
 
-  <div class="grid">
+  <div class="cards">
     <div class="card">
-      <h3>Geleneksel şehir</h3>
+      <h3>Geleneksel Şehir</h3>
       <ul>
         <li>Beton ve asfalt yüzeyler yaygındır.</li>
-        <li>Yağmur suyu hızla yüzeyden akar.</li>
-        <li>Su çoğunlukla drenaj sistemlerine yönlendirilir.</li>
-        <li>Yerel su depolama imkânı sınırlı olabilir.</li>
+        <li>Yağmur suyu çoğunlukla drenaj sistemlerine yönlendirilir.</li>
+        <li>Yoğun yağışlarda yüzey akışı artabilir.</li>
+        <li>Yağmur suyunun yeniden kullanımı sınırlı olabilir.</li>
       </ul>
     </div>
+
     <div class="card">
-      <h3>Sünger şehir</h3>
+      <h3>Sünger Şehir</h3>
       <ul>
         <li>Geçirgen yüzeyler ve yeşil alanlar kullanılır.</li>
-        <li>Yağmur suyunun toprağa sızması desteklenir.</li>
-        <li>Su kontrollü şekilde depolanabilir.</li>
-        <li>Uygun su yeniden kullanım alanlarına aktarılabilir.</li>
+        <li>Yağmur suyu toplanır ve depolanabilir.</li>
+        <li>Su akışı yavaşlatılarak birikim azaltılmaya çalışılır.</li>
+        <li>Uygun şekilde filtrelenen su yeniden kullanılabilir.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section id="test">
-  <h2>Bilgi Testi</h2>
-  <p class="subtitle">Sünger şehir ve yağmur suyu yönetimi hakkında öğrendiklerinizi deneyin.</p>
+  <h2>Sünger Şehir Bilgi Testi</h2>
 
-  <div class="question">
-    <p>1. Sünger şehir modelinin temel amacı nedir?</p>
-    <label class="quiz-option"><input type="radio" name="t1" value="a"> Yağmur suyunu tamamen şehir dışına göndermek</label>
-    <label class="quiz-option"><input type="radio" name="t1" value="b"> Yağmur suyunu tutmak, depolamak ve yeniden kullanmak</label>
-    <label class="quiz-option"><input type="radio" name="t1" value="c"> Şehirdeki bütün yeşil alanları betonlaştırmak</label>
-  </div>
+  <p>
+    Öğrendiklerinizi pekiştirmek için beş soruluk kısa testi tamamlayın.
+  </p>
 
-  <div class="question">
-    <p>2. Geçirgen zeminlerin en önemli özelliği nedir?</p>
-    <label class="quiz-option"><input type="radio" name="t2" value="a"> Suyun zemine sızmasına izin vermesi</label>
-    <label class="quiz-option"><input type="radio" name="t2" value="b"> Suyun yüzeyde daha fazla birikmesini sağlaması</label>
-    <label class="quiz-option"><input type="radio" name="t2" value="c"> Yağmur suyunu buharlaştırması</label>
-  </div>
+  <div id="quizQuestions"></div>
 
-  <div class="question">
-    <p>3. Çakıl ve taş katmanının sistemdeki görevi nedir?</p>
-    <label class="quiz-option"><input type="radio" name="t3" value="a"> Suyu tamamen yok etmek</label>
-    <label class="quiz-option"><input type="radio" name="t3" value="b"> Suyun geçişini desteklemek ve depolamaya yardımcı olmak</label>
-    <label class="quiz-option"><input type="radio" name="t3" value="c"> Zeminin su geçirmesini engellemek</label>
-  </div>
+  <button type="button" id="quizButton">Testi Değerlendir</button>
 
-  <div class="question">
-    <p>4. Depolanan yağmur suyu hangi koşulda yeniden kullanılmalıdır?</p>
-    <label class="quiz-option"><input type="radio" name="t4" value="a"> Hiçbir kontrol yapılmadan</label>
-    <label class="quiz-option"><input type="radio" name="t4" value="b"> Yalnızca içme suyu olarak</label>
-    <label class="quiz-option"><input type="radio" name="t4" value="c"> Uygun filtreleme ve kalite kontrolünden sonra</label>
-  </div>
-
-  <div class="question">
-    <p>5. Sünger şehirler taşkın riskini azaltmaya nasıl yardımcı olur?</p>
-    <label class="quiz-option"><input type="radio" name="t5" value="a"> Yağmur suyunun yüzeyde hızla akmasını sağlayarak</label>
-    <label class="quiz-option"><input type="radio" name="t5" value="b"> Suyun tutulmasını, toprağa sızmasını ve kontrollü depolanmasını sağlayarak</label>
-    <label class="quiz-option"><input type="radio" name="t5" value="c"> Bütün akarsuları kapatarak</label>
-  </div>
-
-  <button id="checkQuiz" type="button">Testi Tamamla</button>
-  <div id="quizResult" class="result"></div>
+  <div class="result" id="quizResult"></div>
 </section>
 
 </main>
 
 <footer>
-  Sünger Şehir | Sürdürülebilir Su Yönetimi ve Doğa Dostu Şehirleşme
+  <p><strong>Sünger Şehir Projesi</strong></p>
+  <p>Yağmur suyunu koru, geleceğin şehrini tasarla.</p>
 </footer>
 
-<!-- ANKET DEĞERLENDİRMESİ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.15/dist/esri-leaflet.js"></script>
+
 <script>
-document.getElementById('evaluateSurvey').addEventListener('click',function(){
-  let score=0;
-  let unknown=0;
-  let unanswered=0;
-  let observations=[];
+/* HARİTA */
 
-  const details={
-    1:{
-      yes:'Sokaklarda su birikmesi yaşanması, yüzey akışının veya yağmur suyu drenajının yetersiz kalabildiğini düşündürür.',
-      no:'Sokaklarda belirgin su birikmesi gözlenmemesi olumlu bir işarettir. Ancak bu durum tek başına taşkın riskini ortadan kaldırmaz.',
-      unknown:'Sokakların yoğun yağış sırasındaki durumu bilinmiyor. Yağışlı günlerde gözlem yapmak faydalı olabilir.'
-    },
-    2:{
-      yes:'Yeşil alan ve geçirgen toprak yüzeylerinin az olması, yağmur suyunun toprağa sızmasını sınırlandırabilir.',
-      no:'Mahallede yeterli yeşil alan bulunması, yağmur suyunun tutulmasına katkı sağlayabilir.',
-      unknown:'Mahallenin geçirgen yüzey oranı hakkında bilgi bulunmuyor. Parklar, bahçeler ve beton yüzeyler incelenebilir.'
-    },
-    3:{
-      yes:'Yağmur suyu giderlerinin yetersiz kalması, yoğun yağışlarda suyun birikmesine neden olabilir.',
-      no:'Giderlerin yeterli olması olumlu bir durumdur. Yine de bakım ve temizliklerinin düzenli yapılması gerekir.',
-      unknown:'Yağmur suyu giderlerinin kapasitesi ve bakım durumu bilinmiyor.'
-    },
-    4:{
-      yes:'Geçmişte sel veya su baskını yaşanması, bölgenin geçmiş taşkın deneyimine sahip olduğunu gösterir. Bu bilgi dikkate alınmalıdır.',
-      no:'Geçmişte su baskını yaşanmamış olması olumlu bir gözlemdir; ancak gelecekte risk olmayacağını garanti etmez.',
-      unknown:'Mahallenin geçmiş taşkın kayıtları hakkında bilgi edinilmesi değerlendirmeyi güçlendirebilir.'
-    }
-  };
+let map;
+let marker;
+let riskLayer;
+let mapReady = false;
 
-  for(let i=1;i<=4;i++){
-    const answer=document.querySelector('input[name="q'+i+'"]:checked');
+const riskService =
+"https://cbs1.tarimorman.gov.tr/server/rest/services/servisler_tum/MapServer";
 
-    if(!answer){
-      unanswered++;
-      continue;
-    }
+function mapMessage(message) {
+  document.getElementById("mapStatus").textContent = message;
+}
 
-    if(answer.value==='1'){
-      score++;
-      observations.push('<div class="feedback-item"><strong>'+i+'. soru: Evet</strong><p>'+details[i].yes+'</p></div>');
-    }else if(answer.value==='0'){
-      observations.push('<div class="feedback-item"><strong>'+i+'. soru: Hayır</strong><p>'+details[i].no+'</p></div>');
-    }else{
-      unknown++;
-      observations.push('<div class="feedback-item"><strong>'+i+'. soru: Bilmiyorum</strong><p>'+details[i].unknown+'</p></div>');
-    }
-  }
+function initializeMap() {
+  const mapElement = document.getElementById("map");
 
-  const result=document.getElementById('riskResult');
-  result.style.display='block';
-
-  if(unanswered>0){
-    result.innerHTML='<h3>Değerlendirme tamamlanamadı</h3><p>'+unanswered+' soruyu henüz yanıtlamadınız. Sağlıklı bir ön değerlendirme için dört sorunun tamamını yanıtlayın.</p>';
-    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if (!mapElement || typeof L === "undefined") {
+    mapMessage("Harita kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edin.");
     return;
   }
 
-  let level;
+  try {
+    map = L.map("map").setView([39, 35], 6);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap katkıcıları",
+      maxZoom: 19
+    }).addTo(map);
+
+    mapReady = true;
+
+    mapMessage("Temel harita açıldı. Resmî taşkın risk katmanı yükleniyor...");
+
+    if (typeof L.esri !== "undefined" &&
+        typeof L.esri.dynamicMapLayer === "function") {
+
+      riskLayer = L.esri.dynamicMapLayer({
+        url: riskService,
+        layers: [2],
+        opacity: 0.65,
+        useCors: true
+      });
+
+      riskLayer.addTo(map);
+
+      riskLayer.on("requesterror", function() {
+        mapMessage("Harita çalışıyor ancak resmî risk katmanı şu anda yanıt vermedi. Bir süre sonra yeniden deneyebilirsiniz.");
+      });
+
+      riskLayer.on("load", function() {
+        mapMessage("Harita ve resmî risk katmanı yüklendi. Renkli alanlar veri bulunan bölgelerde görüntülenir.");
+      });
+
+    } else {
+      mapMessage("Harita açıldı. Risk katmanı kütüphanesi yüklenemedi.");
+    }
+
+    setTimeout(function() {
+      map.invalidateSize();
+    }, 300);
+
+  } catch (error) {
+    mapMessage("Harita başlatılamadı. Sayfayı yenileyip tekrar deneyin.");
+    console.error("Harita hatası:", error);
+  }
+}
+
+async function searchLocation() {
+  if (!mapReady || !map) {
+    mapMessage("Harita henüz hazır değil. Birkaç saniye sonra tekrar deneyin.");
+    return;
+  }
+
+  const city = document.getElementById("city").value.trim();
+  const district = document.getElementById("district").value.trim();
+  const neighborhood = document.getElementById("neighborhood").value.trim();
+
+  if (!city) {
+    mapMessage("Lütfen en azından bir il adı girin.");
+    return;
+  }
+
+  const parts = [neighborhood, district, city, "Türkiye"].filter(Boolean);
+  const searchText = parts.join(", ");
+
+  mapMessage("Konum aranıyor...");
+
+  try {
+    const url = "https://nominatim.openstreetmap.org/search?" +
+      new URLSearchParams({
+        format: "jsonv2",
+        limit: "1",
+        countrycodes: "tr",
+        "accept-language": "tr",
+        q: searchText
+      });
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Konum servisi yanıt vermedi.");
+    }
+
+    const results = await response.json();
+
+    if (!results.length) {
+      mapMessage("Bu konum bulunamadı. İl ve ilçe adlarını kontrol ederek tekrar deneyin.");
+      return;
+    }
+
+    const lat = Number(results[0].lat);
+    const lon = Number(results[0].lon);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      throw new Error("Konum koordinatları okunamadı.");
+    }
+
+    map.setView([lat, lon], neighborhood ? 15 : district ? 12 : 9);
+
+    if (marker) {
+      map.removeLayer(marker);
+    }
+
+    marker = L.marker([lat, lon]).addTo(map)
+      .bindPopup("<strong>" + escapeHTML(searchText) + "</strong>")
+      .openPopup();
+
+    mapMessage("Konum haritada gösterildi. Resmî risk bilgisi sorgulanıyor...");
+
+    await getRiskInformation(lat, lon);
+
+  } catch (error) {
+    console.error("Konum arama hatası:", error);
+    mapMessage("Konum araması tamamlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(character) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[character];
+  });
+}
+
+async function getRiskInformation(lat, lon) {
+  try {
+    const queryURL = riskService + "/2/query?" +
+      new URLSearchParams({
+        where: "1=1",
+        geometry: lon + "," + lat,
+        geometryType: "esriGeometryPoint",
+        inSR: "4326",
+        spatialRel: "esriSpatialRelIntersects",
+        outFields: "*",
+        returnGeometry: "false",
+        f: "json"
+      });
+
+    const response = await fetch(queryURL);
+
+    if (!response.ok) {
+      throw new Error("Risk servisi yanıt vermedi.");
+    }
+
+    const data = await response.json();
+
+    if (data.error) {
+      throw new Error(data.error.message || "Risk servisi hata verdi.");
+    }
+
+    if (!data.features || data.features.length === 0) {
+      mapMessage("Konum haritada gösterildi. Seçilen noktada resmî risk katmanında eşleşen veri bulunamadı. Bu durum risksiz olduğu anlamına gelmez.");
+      return;
+    }
+
+    const attributes = data.features[0].attributes || {};
+
+    const risk = attributes.RISK100_DERECESI ||
+                 attributes.risk100_derecesi ||
+                 "Risk derecesi alanı bulunamadı.";
+
+    mapMessage("Konum haritada gösterildi. Resmî taşkın risk katmanındaki derece: " + risk + ". Bu bilgi yalnızca ilgili veri katmanını temsil eder.");
+
+  } catch (error) {
+    console.error("Risk sorgusu hatası:", error);
+    mapMessage("Konum haritada gösterildi ancak resmî risk servisi yanıt vermedi. Harita kullanılmaya devam edilebilir.");
+  }
+}
+
+/* ANKET */
+
+function evaluateSurvey() {
+  let yesCount = 0;
+  let answeredCount = 0;
+
+  for (let i = 1; i <= 4; i++) {
+    const answer = document.querySelector('input[name="survey' + i + '"]:checked');
+
+    if (answer) {
+      answeredCount++;
+
+      if (answer.value === "yes") {
+        yesCount++;
+      }
+    }
+  }
+
+  if (answeredCount !== 4) {
+    alert("Lütfen dört sorunun tamamını yanıtlayın.");
+    return;
+  }
+
+  let title;
   let explanation;
   let recommendation;
 
-  if(score<=1){
-    level='Düşük ön değerlendirme';
-    explanation='Yanıtlarınıza göre belirttiğiniz olumsuz çevresel koşullar sınırlı görünüyor. Bu, mahallenizin kesin olarak güvenli olduğu anlamına gelmez. Taşkın riski; yağış miktarı, arazi eğimi, dere yatakları ve altyapı gibi birçok etkene bağlıdır.';
-    recommendation='Yeşil alanların korunması, yağmur suyu giderlerinin temiz tutulması ve yoğun yağışlarda çevrenin gözlemlenmesi önemlidir.';
-  }else if(score===2){
-    level='Orta ön değerlendirme';
-    explanation='Yanıtlarınız mahallenizde bazı olumsuz koşullar bulunabileceğini gösteriyor. Özellikle su birikmesi, geçirgen yüzeylerin azlığı veya drenaj sorunları birlikte değerlendirildiğinde dikkat edilmesi gereken noktalar ortaya çıkıyor.';
-    recommendation='Yağmur suyu giderlerinin durumu, betonlaşma oranı ve yakın çevredeki dere yatakları incelenebilir. Geçirgen yüzeyler ve yağmur bahçeleri çözümün bir parçası olabilir.';
-  }else{
-    level='Yüksek ön değerlendirme';
-    explanation='Yanıtlarınıza göre birden fazla olumsuz çevresel koşul bulunuyor. Özellikle geçmiş su baskınları ve yoğun yağışta su birikmesi gibi durumlar dikkat gerektirir. Bu sonuç kesin risk sınıfı değil, daha ayrıntılı inceleme ihtiyacını gösteren bir uyarıdır.';
-    recommendation='Bölgenin resmî taşkın haritası incelenmeli; dere yatakları, yağmur suyu altyapısı ve tahliye koşulları değerlendirilmelidir. Yerel yönetimlerin duyuruları takip edilmelidir.';
+  if (yesCount <= 1) {
+    title = "Düşük Ön Değerlendirme";
+    explanation = "Yanıtlarınıza göre mahallenizde sel ve su birikmesiyle ilişkili sınırlı sayıda belirti gözlemlenmektedir. Ancak bu sonuç bölgenin kesin olarak güvenli olduğu anlamına gelmez.";
+    recommendation = "Mevcut yeşil alanların ve yağmur suyu giderlerinin korunması, geçirgen yüzeylerin artırılması önerilir.";
+  } else if (yesCount === 2) {
+    title = "Orta Ön Değerlendirme";
+    explanation = "Yanıtlarınız mahallenizde yağışlı dönemlerde dikkat edilmesi gereken bazı koşullar bulunduğunu göstermektedir. Su birikmesi ve yüzey akışı açısından yerel önlemler önem taşımaktadır.";
+    recommendation = "Yağmur suyu tahliye sistemlerinin kontrol edilmesi, yeşil alanların artırılması ve suyun toplanabileceği alanların oluşturulması önerilir.";
+  } else {
+    title = "Yüksek Ön Değerlendirme";
+    explanation = "Yanıtlarınız mahallenizde sel ve su birikmesi açısından birden fazla risk belirtisi bulunduğunu göstermektedir. Bölgenin altyapı ve çevresel koşullar bakımından daha ayrıntılı incelenmesi gerekir.";
+    recommendation = "Yerel yönetimlerin taşkın önlemleri, drenaj altyapısı ve güvenli tahliye planları değerlendirilmelidir. Sünger şehir uygulamaları da çözüm seçenekleri arasında incelenebilir.";
   }
 
-  result.innerHTML=
-    '<h3>Mahalle değerlendirme raporu</h3>'+
-    '<div class="result-score">'+level+'</div>'+
-    '<p><strong>Olumsuz koşul sayısı:</strong> '+score+'/4</p>'+
-    '<p><strong>Bilinmeyen yanıt sayısı:</strong> '+unknown+'/4</p>'+
-    '<h3>Genel değerlendirme</h3>'+
-    '<p>'+explanation+'</p>'+
-    '<h3>Yanıtlarınızın ayrıntılı analizi</h3>'+
-    observations.join('')+
-    '<h3>Önerilen yaklaşım</h3>'+
-    '<p>'+recommendation+'</p>'+
-    '<div class="notice"><strong>Önemli:</strong> Bu değerlendirme kullanıcı yanıtlarına dayalı bilgilendirici bir ön incelemedir. Resmî taşkın risk haritasının, mühendislik analizinin veya uzman değerlendirmesinin yerine geçmez.</div>';
+  const result = document.getElementById("surveyResult");
 
-  result.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-</script>
+  result.innerHTML =
+    "<h3>" + title + "</h3>" +
+    "<p>" + explanation + "</p>" +
+    "<p><strong>Öneri:</strong> " + recommendation + "</p>" +
+    "<p><small>Bu çalışma bilgilendirme amaçlı bir ön değerlendirmedir. Resmî veya bilimsel bir taşkın risk analizi değildir.</small></p>";
 
-<!-- BİLGİ TESTİ DEĞERLENDİRMESİ -->
-<script>
-document.getElementById('checkQuiz').addEventListener('click',function(){
-  const correct={t1:'b',t2:'a',t3:'b',t4:'c',t5:'b'};
+  result.style.display = "block";
+}
 
-  const explanations={
-    t1:{
-      title:'Sünger şehir modelinin temel amacı',
-      answer:'Yağmur suyunu tutmak, depolamak ve yeniden kullanmak.',
-  
+/* BİLGİ TESTİ */
+
+const quizData = [
+  {
+    question: "Sünger şehir yaklaşımının temel amacı nedir?",
+    options: [
+      "Şehirlerde beton yüzeyleri artırmak",
+      "Yağmur suyunu tutmak, depolamak ve yeniden kullanmak",
+      "Yağmur suyunu mümkün olduğunca hızlı şekilde şehir dışına taşımak"
+    ],
+    answer: 1,
+    explanation: "Sünger şehir yaklaşımı yağmur suyunun şehir içinde tutulmasını, toprağa sızmasını, depolanmasını ve uygun koşullarda yeniden kullanılmasını hedefl
