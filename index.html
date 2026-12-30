@@ -364,3 +364,142 @@
           <div class="options">
             <label class="option-label"><input type="radio" name="q5" value="a" /> Şehirlerdeki yeşil alanları azaltmak</label>
             <label class="optio
+                        <h3>5. Sünger Şehir uygulamaları hangi konuda fayda sağlamayı hedefler?</h3>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q5" value="a" /> Şehirlerdeki yeşil alanları azaltmak</label>
+            <label class="option-label"><input type="radio" name="q5" value="b" /> Yağmur suyunun tamamını kanalizasyona yönlendirmek</label>
+            <label class="option-label"><input type="radio" name="q5" value="c" /> Yağmur suyunu daha verimli yönetmek ve taşkın etkilerini azaltmak</label>
+          </div>
+          <div class="feedback" id="fb-q5"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="quizBtn">Testi Değerlendir</button>
+        </div>
+        <div id="quizResult" class="result-box"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="galeri" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Uygulamalardan örnekler</div>
+        <h2>Sünger Şehir Uygulamaları</h2>
+        <p>Yağmur suyu yönetimi, yeşil alan ve kentsel su döngüsüyle ilişkili fotoğraf örnekleri.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Yeşil Alanlar" />
+          <div class="card-body"><h3>Yeşil Alanlar</h3><p>Bitkiler ve geçirgen toprak, yağmur suyunun tutulmasına yardımcı olabilir.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Geçirgen Yüzeyler" />
+          <div class="card-body"><h3>Geçirgen Yüzeyler</h3><p>Uygun zemin tasarımları yüzey akışını azaltmaya yardımcı olur.</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=80" alt="Yağmur Suyu" />
+          <div class="card-body"><h3>Yağmur Suyu</h3><p>Yağışın toplanması ve uygun biçimde değerlendirilmesi su kaynaklarını destekler.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="harita">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Türkiye Haritası</div>
+        <h2>Şehrinde Sel Riski Ne Renk?</h2>
+        <p>İl veya ilçe seçerek haritada yerini görebilir, genel sel risk seviyesini ve bölgeye özel Sünger Şehir önerilerini inceleyebilirsin.</p>
+      </div>
+
+      <div class="map-controls">
+        <input type="text" id="citySearch" class="map-input" list="cityList" placeholder="İl veya ilçe yaz (örn: Samsun, Bafra, Amasya, Çorum...)" />
+        <datalist id="cityList"></datalist>
+        <button type="button" class="btn" id="searchCityBtn">Haritada Göster</button>
+      </div>
+
+      <div class="legend">
+        <span><strong style="color: #c0392b;">●</strong> Yüksek Risk</span>
+        <span><strong style="color: #d97706;">●</strong> Orta Risk</span>
+        <span><strong style="color: #1e7e4f;">●</strong> Düşük Risk</span>
+      </div>
+
+      <div id="trMap"></div>
+
+      <div id="cityInfoCard" class="result-box show" style="margin-top: 1.5rem; background: var(--surface);">
+        <h3>Bir şehir veya ilçe seç ya da haritadaki noktalara tıkla</h3>
+        <p style="color: var(--muted);">Haritada gösterilen renkler, genel iklim ve yağış özelliklerine dayalı farkındalık amaçlı örnek verilerdir; resmî afet haritası yerine geçmez.</p>
+      </div>
+
+      <div class="grid-3" style="margin-top: 2rem;">
+        <div class="pillar"><h3>Su Yönetimi</h3><p>Yağmur suyunun toplanması ve yeniden kullanılması desteklenir.</p></div>
+        <div class="pillar"><h3>Doğal Alanlar</h3><p>Yeşil alanların ve toprağın suyu emme kapasitesinin korunması hedeflenir.</p></div>
+        <div class="pillar"><h3>Dirençli Şehirler</h3><p>Yoğun yağışların oluşturabileceği risklerin azaltılmasına katkı sağlanır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>SÜNGER ŞEHİR</strong>
+      <p>Yağmur suyunu koru, geleceği dönüştür.</p>
+      <p>Farkındalık ve sürdürülebilir şehirler için hazırlanmıştır.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("riskBtn").addEventListener("click", () => {
+      const names = ["r1", "r2", "r3", "r4"];
+      let score = 0, missing = 0;
+      names.forEach((n) => {
+        const el = document.querySelector(`input[name="${n}"]:checked`);
+        if (!el) missing++; else score += parseInt(el.value, 10);
+      });
+      const box = document.getElementById("riskResult");
+      box.className = "result-box show";
+      if (missing) {
+        box.classList.add("result-mid");
+        box.innerHTML = `<h3>Eksik Yanıt</h3><p>Lütfen ${missing} soruyu daha yanıtla.</p>`;
+        return;
+      }
+      if (score <= 2) {
+        box.classList.add("result-low");
+        box.innerHTML = `<h3>Düşük Risk (${score}/8)</h3><p>Mahallende su birikmesi ve taşkın riski görece düşük görünüyor.</p>`;
+      } else if (score <= 5) {
+        box.classList.add("result-mid");
+        box.innerHTML = `<h3>Orta Risk (${score}/8)</h3><p>Yoğun yağışlarda bazı noktalarda su birikmesi riski oluşabilir.</p>`;
+      } else {
+        box.classList.add("result-high");
+        box.innerHTML = `<h3>Yüksek Risk (${score}/8)</h3><p>Su baskını riski yüksek; gider bakımı ve geçirgen yüzeyler öncelikli değerlendirilmeli.</p>`;
+      }
+    });
+
+    const key = {
+      q1: { c: "b", exp: "Sünger Şehir suyu tutmayı, süzmeyi ve yeniden değerlendirmeyi amaçlar." },
+      q2: { c: "a", exp: "Geçirgen zeminler suyun alt katmanlara sızmasını sağlar." },
+      q3: { c: "c", exp: "Depolanan yağmur suyu uygun koşullarda bahçe ve bitki sulamasında kullanılır." },
+      q4: { c: "b", exp: "Geçirimsiz yüzeyler yüzey akışını ve su birikmesi riskini artırır." },
+      q5: { c: "c", exp: "Amaç suyu verimli yönetmek ve taşkın etkilerini azaltmaktır." }
+    };
+
+    document.getElementById("quizBtn").addEventListener("click", () => {
+      let correct = 0, missing = 0;
+      document.querySelectorAll("#quizForm .option-label").forEach((l) => l.classList.remove("correct-choice", "wrong-choice"));
+      Object.keys(key).forEach((q) => {
+        const sel = document.querySelector(`input[name="${q}"]:checked`);
+        const fb = document.getElementById(`fb-${q}`);
+        const { c, exp } = key[q];
+        if (!sel) { missing++; fb.className = "feedback show bad"; fb.textContent = "Bu soruyu yanıtlamadın."; return; }
+        document.querySelector(`input[name="${q}"][value="${c}"]`).parentElement.classList.add("correct-choice");
+        if (sel.value === c) { correct++; fb.className = "feedback show ok"; fb.textContent = `Doğru! ${exp}`; }
+        else { sel.parentElement.classList.add("wrong-choice"); fb.className = "feedback show bad"; fb.textContent = `Yanlış. ${exp}`; }
+      });
+      const box = document.getElementById("quizResult");
+      box.className = "result-box show";
+      box.classList.add(correct === 5 ? "result-low" : correct >= 3 ? "result-mid" : "result-high");
+      box.innerHTML = `<h3>Sonuç: ${correct}/5 Doğru</h3><p>${missing ? missing + " soru boş bırakıldı. " : ""}Açıklamaları yukarıda inceleyebilirsin.</p>`;
+    });
+
+    const cityRiskData = [
+      { name: "Rize", lat: 41.0201, lng: 40.5234, level: "Yüksek", color: "#c0392b", cls
+
