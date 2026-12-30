@@ -154,7 +154,7 @@
     <div class="container">
       <div class="section-header"><div class="eyebrow">Türkiye Haritası</div><h2>Şehrinde Sel Riski Ne Renk?</h2></div>
       <div class="map-controls">
-        <input id="citySearch" class="map-input" list="cityList" placeholder="İl veya ilçe yaz (örn: Samsun, Bafra, Amasya, Çorum)" />
+        <input id="citySearch" class="map-input" list="cityList" placeholder="İl yaz (örn: Samsun, Amasya, Çorum)" />
         <datalist id="cityList"></datalist><button type="button" class="btn" id="searchCityBtn">Göster</button>
       </div>
       <div class="legend"><span><b style="color:#c0392b">●</b> Yüksek</span><span><b style="color:#d97706">●</b> Orta</span><span><b style="color:#1e7e4f">●</b> Düşük</span></div>
@@ -163,7 +163,12 @@
           <path d="M85,135 L180,95 L320,85 L480,75 L660,82 L805,112 L845,165 L815,235 L705,280 L550,295 L390,308 L225,285 L115,230 Z" fill="#d9ece8" stroke="#8fb8b0" stroke-width="2.5" />
           <g id="mapPoints"></g>
         </svg>
-        <div id="cityButtons" class="city-pills"></div>
+        <div style="margin-top:.85rem;display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;">
+          <label for="districtSelect" style="font-size:.92rem;color:var(--muted);">İlçe seç:</label>
+          <select id="districtSelect" style="padding:.6rem .9rem;border:1px solid var(--border);border-radius:999px;background:#fff;min-width:200px;">
+            <option value="">Önce bir şehir seç veya yaz</option>
+          </select>
+        </div>
       </div>
       <div id="cityInfoCard" class="result-box show" style="background:#fff;"><h3>Bir şehir veya ilçe seç</h3><p>Örnek farkındalık verisidir; resmî afet haritası değildir.</p></div>
       <div class="grid-3" style="margin-top:1.8rem;">
@@ -265,7 +270,6 @@
       {name:"Rize",x:765,y:120,lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Ani sel ve heyelan riski yüksektir."},
       {name:"Sakarya",x:295,y:140,lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Nehir ve dere havzalarında taşkın riski."},
       {name:"Samsun",x:575,y:105,lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Drenaj ve Sünger Şehir uygulamaları kritik."},
-      {name:"Samsun - Bafra",x:550,y:93,lvl:"Orta",col:"#d97706",cls:"mid",info:"Delta çevresinde taşkın kontrolü önemli."},
       {name:"Siirt",x:755,y:255,lvl:"Orta",col:"#d97706",cls:"mid",info:"Eğimli alanlarda ani yağış takibi gerekir."},
       {name:"Sinop",x:525,y:92,lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Kıyı sağanaklarında taşkın riski görülebilir."},
       {name:"Sivas",x:585,y:185,lvl:"Düşük",col:"#1e7e4f",cls:"low",info:"Genel risk görece düşüktür."},
@@ -281,16 +285,56 @@
       {name:"Yozgat",x:515,y:185,lvl:"Düşük",col:"#1e7e4f",cls:"low",info:"Yağmur suyunun depolanması değerlidir."},
       {name:"Zonguldak",x:410,y:108,lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Yoğun yağış ve eğimli arazi riski artırır."}
     ];
-
-    const pts=document.getElementById("mapPoints"), btns=document.getElementById("cityButtons"), list=document.getElementById("cityList"), card=document.getElementById("cityInfoCard");
-    const pick = c => { card.className="result-box show "+c.cls; card.innerHTML=`<h3><span style="color:${c.col}">●</span> ${c.name} — ${c.lvl} Risk</h3><p>${c.info}</p>`; };
+    const districtsByCity = {
+      "Samsun": [
+        {name:"Atakum",lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Kıyı drenajı ve geçirgen kaldırımlar önemlidir."},
+        {name:"İlkadım",lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Yoğun kent yüzeyinde gider bakımı kritiktir."},
+        {name:"Bafra",lvl:"Orta",col:"#d97706",cls:"mid",info:"Delta çevresinde taşkın kontrolü gerekir."},
+        {name:"Çarşamba",lvl:"Yüksek",col:"#c0392b",cls:"high",info:"Yeşilırmak taşkın riskine karşı alan yönetimi önemlidir."}
+      ],
+      "Amasya": [
+        {name:"Merkez",lvl:"Orta",col:"#d97706",cls:"mid",info:"Vadi içi sağanaklarda yüzey akışı artabilir."},
+        {name:"Merzifon",lvl:"Düşük",col:"#1e7e4f",cls:"low",info:"Genel risk görece düşüktür; yağmur hasadı faydalıdır."}
+      ],
+      "Çorum": [
+        {name:"Merkez",lvl:"Düşük",col:"#1e7e4f",cls:"low",info:"Yağış ortalaması düşüktür; depolama değerlidir."},
+        {name:"Osmancık",lvl:"Orta",col:"#d97706",cls:"mid",info:"Akarsu kenarı kesimlerde takip önerilir."}
+      ]
+    };
+    const pts = document.getElementById("mapPoints"), list = document.getElementById("cityList"), card = document.getElementById("cityInfoCard"), distSelect = document.getElementById("districtSelect");
+    function fillDistricts(cityName) {
+      distSelect.innerHTML = `<option value="">${cityName} ilçeleri...</option>`;
+      (districtsByCity[cityName] || []).forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.name; opt.textContent = `${d.name} (${d.lvl})`; distSelect.appendChild(opt);
+      });
+    }
+    function pickCity(c) {
+      card.className = "result-box show " + c.cls;
+      card.innerHTML = `<h3><span style="color:${c.col}">●</span> ${c.name} — ${c.lvl} Risk</h3><p>${c.info}</p>`;
+      fillDistricts(c.name);
+    }
     cities.forEach(c => {
-      const o=document.createElement("option"); o.value=c.name; list.appendChild(o);
-      const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
-      dot.setAttribute("cx",c.x); dot.setAttribute("cy",c.y); dot.setAttribute("r",c.name.includes("-")?6.5:9.5); dot.setAttribute("fill",c.col); dot.setAttribute("stroke","#fff"); dot.setAttribute("stroke-width","2"); dot.style.cursor="pointer"; dot.onclick=()=>pick(c); pts.appendChild(dot);
-      const b=document.createElement("button"); b.type="button"; b.className="city-pill"; b.textContent=c.name; b.style.borderColor=c.col; b.onclick=()=>pick(c); btns.appendChild(b);
+      const o = document.createElement("option"); o.value = c.name; list.appendChild(o);
+      const dot = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      dot.setAttribute("cx",c.x); dot.setAttribute("cy",c.y); dot.setAttribute("r","8.5");
+      dot.setAttribute("fill",c.col); dot.setAttribute("stroke","#fff"); dot.setAttribute("stroke-width","2");
+      dot.style.cursor="pointer"; dot.onclick=()=>pickCity(c); pts.appendChild(dot);
     });
-    document.getElementById("searchCityBtn").onclick = () => { const q=document.getElementById("citySearch").value.trim().toLowerCase(); const f=cities.find(c=>c.name.toLowerCase().includes(q)); if(f) pick(f); };
+    document.getElementById("searchCityBtn").onclick = () => {
+      const q = document.getElementById("citySearch").value.trim().toLowerCase();
+      const f = cities.find(c => c.name.toLowerCase().includes(q));
+      if (f) pickCity(f);
+    };
+    distSelect.onchange = () => {
+      const cityName = document.getElementById("citySearch").value.trim();
+      const foundCity = cities.find(c => c.name.toLowerCase() === cityName.toLowerCase()) || cities.find(c => districtsByCity[c.name]?.some(d => d.name === distSelect.value));
+      if (!foundCity || !distSelect.value) return;
+      const d = (districtsByCity[foundCity.name] || []).find(x => x.name === distSelect.value);
+      if (d) { card.className = "result-box show " + d.cls; card.innerHTML = `<h3><span style="color:${d.col}">●</span> ${foundCity.name} / ${d.name} — ${d.lvl} Risk</h3><p>${d.info}</p>`; }
+    };
+
+        
   </script>
 </body>
 </html>
