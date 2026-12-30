@@ -10,42 +10,43 @@
 
 <style>
 :root {
-  --bg:#0b1718;
-  --panel:#142729;
-  --panel2:#1b3434;
-  --green:#7bb99a;
-  --light:#e7f0e9;
-  --muted:#a9bdb4;
-  --accent:#d5b66b;
-  --border:#31504b;
+  --bg:#f3f6f1;
+  --panel:#ffffff;
+  --panel2:#e8f0e8;
+  --green:#718f78;
+  --green-dark:#496b55;
+  --light:#344e41;
+  --muted:#718176;
+  --accent:#b58b43;
+  --border:#d5e1d7;
 }
 
-* { box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--light);
-  line-height:1.65;
+  line-height:1.7;
 }
 
 header {
   padding:65px 8% 55px;
-  background:linear-gradient(130deg,#173a37,#102322 65%,#1d4037);
+  background:linear-gradient(130deg,#dcebe0,#edf3e9 65%,#d3e5d8);
   border-bottom:1px solid var(--border);
 }
 
 header .tag {
-  color:var(--accent);
+  color:#92702f;
   font-size:12px;
   letter-spacing:2px;
   font-weight:bold;
 }
 
 header h1 {
+  color:#294b39;
   font-size:clamp(36px,6vw,62px);
   margin:15px 0 8px;
   line-height:1.15;
@@ -53,7 +54,7 @@ header h1 {
 
 header p {
   max-width:700px;
-  color:#c7d7ce;
+  color:#526b5b;
   font-size:17px;
 }
 
@@ -61,22 +62,24 @@ nav {
   position:sticky;
   top:0;
   z-index:1000;
-  background:#101f20;
+  background:#fff;
   border-bottom:1px solid var(--border);
-  padding:12px 5%;
+  padding:13px 5%;
   display:flex;
-  gap:20px;
+  gap:22px;
   overflow-x:auto;
+  box-shadow:0 2px 8px rgba(40,70,50,.05);
 }
 
 nav a {
-  color:var(--light);
+  color:#365344;
   text-decoration:none;
   white-space:nowrap;
   font-size:13px;
+  font-weight:bold;
 }
 
-nav a:hover { color:var(--accent); }
+nav a:hover {color:#a17b35}
 
 main {
   max-width:1150px;
@@ -92,11 +95,12 @@ section {
 
 h2 {
   font-size:29px;
+  color:#294b39;
   margin:0 0 8px;
 }
 
 h3 {
-  color:var(--green);
+  color:#4d8065;
   margin-top:25px;
 }
 
@@ -114,39 +118,44 @@ h3 {
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px;
+  gap:16px;
 }
 
 .card,.info-card {
-  background:var(--panel);
+  background:#fff;
   border:1px solid var(--border);
   border-radius:12px;
-  padding:20px;
+  padding:21px;
+  box-shadow:0 3px 12px rgba(45,75,55,.045);
 }
 
-.card h3,.info-card h3 {
-  margin-top:0;
-}
-
-input:not([type=checkbox]),select {
-  width:100%;
-  padding:12px;
-  margin:7px 0 15px;
-  border-radius:7px;
-  border:1px solid var(--border);
-  background:#0e2020;
-  color:white;
-  font-size:15px;
-}
+.card h3,.info-card h3 {margin-top:0}
 
 label {
   font-size:14px;
   font-weight:bold;
 }
 
+input:not([type=checkbox]):not([type=radio]) {
+  width:100%;
+  padding:12px;
+  margin:7px 0 15px;
+  border-radius:7px;
+  border:1px solid #cbd9ce;
+  background:#fff;
+  color:#263c32;
+  font-size:15px;
+}
+
+input::placeholder {color:#9aa99d}
+
+input[type=checkbox],input[type=radio] {
+  accent-color:#5c9272;
+}
+
 button {
-  background:var(--green);
-  color:#102320;
+  background:#5c9272;
+  color:#fff;
   border:0;
   padding:12px 19px;
   border-radius:7px;
@@ -155,54 +164,43 @@ button {
   font-size:14px;
 }
 
-button:hover { filter:brightness(1.08); }
-
-button:disabled {
-  opacity:.5;
-  cursor:wait;
-}
+button:hover {background:#47785c}
+button:disabled {opacity:.5;cursor:wait}
 
 #map {
   width:100%;
-  height:510px;
+  height:490px;
   margin-top:20px;
   border-radius:12px;
   border:1px solid var(--border);
-  background:#dce6df;
+  background:#e5eee6;
   z-index:1;
 }
 
-.map-controls {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
-  margin-top:15px;
-}
-
-.layer-card {
-  background:var(--panel);
+.result {
+  display:none;
+  margin-top:18px;
+  padding:20px;
   border:1px solid var(--border);
-  border-radius:9px;
-  padding:14px;
+  background:#e8f0e8;
+  border-radius:10px;
+  color:#294b39;
 }
 
-.layer-card label {
+.result h3 {margin-top:0}
+
+.risk-heading {
   display:flex;
   align-items:center;
-  gap:9px;
-  cursor:pointer;
+  gap:12px;
 }
 
-.layer-card input {
-  accent-color:var(--green);
-  width:17px;
-  height:17px;
-}
-
-.layer-card p {
-  font-size:13px;
-  color:var(--muted);
-  margin:9px 0 0;
+.risk-color {
+  width:25px;
+  height:25px;
+  border-radius:5px;
+  border:1px solid #ffffff55;
+  flex-shrink:0;
 }
 
 .legend {
@@ -217,6 +215,7 @@ button:disabled {
   align-items:center;
   gap:7px;
   font-size:13px;
+  color:#405b49;
 }
 
 .dot {
@@ -230,24 +229,27 @@ button:disabled {
   margin-top:18px;
   padding:17px;
   border-left:3px solid var(--accent);
-  background:#1a2b28;
+  background:#e9f1e8;
   border-radius:5px;
   font-size:14px;
+  color:#405b49;
 }
 
-.notice p { margin:7px 0; }
+.notice p {margin:7px 0}
 
 .question {
-  background:var(--panel);
+  background:#fff;
   border:1px solid var(--border);
   border-radius:10px;
   padding:17px;
   margin:13px 0;
+  box-shadow:0 2px 8px rgba(45,75,55,.035);
 }
 
 .question p {
   margin:0 0 12px;
   font-weight:bold;
+  color:#344c3c;
 }
 
 .answers {
@@ -261,15 +263,7 @@ button:disabled {
   gap:6px;
   align-items:center;
   font-weight:normal;
-}
-
-.result {
-  display:none;
-  margin-top:20px;
-  padding:20px;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  border-radius:10px;
+  color:#344c3c;
 }
 
 .quiz-option {
@@ -277,25 +271,31 @@ button:disabled {
   margin:9px 0;
   font-weight:normal;
   cursor:pointer;
+  color:#344c3c;
 }
 
-.quiz-option input {
-  margin-right:8px;
-  accent-color:var(--green);
+.quiz-option input {margin-right:8px}
+
+.quiz-explanation {
+  padding:12px 14px;
+  margin:10px 0;
+  background:#f1f5ef;
+  border-left:3px solid #718f78;
+  border-radius:5px;
 }
 
 footer {
   text-align:center;
   padding:30px 15px;
-  color:var(--muted);
+  color:#687b70;
   font-size:13px;
 }
 
 @media(max-width:600px) {
-  header { padding:45px 7%; }
-  main { padding:15px; }
-  #map { height:400px; }
-  nav { gap:15px; }
+  header {padding:45px 7%}
+  main {padding:15px}
+  #map {height:400px}
+  nav {gap:15px}
 }
 </style>
 </head>
@@ -328,10 +328,12 @@ footer {
       <h3>Yağmur suyunu yönetmek</h3>
       <p>Yoğun yağışlarda suyun yalnızca kanalizasyon sistemlerine yönlendirilmesi yerine, toprağa sızması ve kontrollü şekilde depolanması hedeflenir.</p>
     </div>
+
     <div class="card">
       <h3>Taşkın etkisini azaltmak</h3>
       <p>Geçirgen yüzeyler, yeşil alanlar ve yağmur bahçeleri yüzey akışını azaltmaya yardımcı olabilir.</p>
     </div>
+
     <div class="card">
       <h3>Suyu yeniden kullanmak</h3>
       <p>Uygun şekilde filtrelenen ve kalite kontrolünden geçirilen yağmur suyu, sulama gibi amaçlarla yeniden kullanılabilir.</p>
@@ -346,58 +348,26 @@ footer {
   <div class="grid">
     <div>
       <label for="city">İl</label>
-      <input id="city" list="cities" placeholder="Örn. Amasya">
+      <input id="city" list="cities" placeholder="Örn. Trabzon">
       <datalist id="cities"></datalist>
     </div>
+
     <div>
       <label for="district">İlçe</label>
-      <input id="district" placeholder="Örn. Merkez">
+      <input id="district" placeholder="Örn. Akçaabat">
     </div>
+
     <div>
       <label for="neighborhood">Mahalle / Köy</label>
       <input id="neighborhood" placeholder="Mahalle adını yazın">
     </div>
   </div>
 
-  <button id="searchPlace" onclick="searchLocation()">Konumu Haritada Göster</button>
+  <button id="searchPlace" type="button" onclick="searchLocation()">Konumu Haritada Göster</button>
   <p id="mapMessage" class="small">Harita Türkiye'ye odaklanmıştır. İncelemek istediğiniz konumu arayabilirsiniz.</p>
 
-  <h3>Harita katmanları</h3>
-  <p class="small">Katmanları açıp kapatarak farklı verileri karşılaştırabilirsiniz.</p>
-
-  <div class="map-controls">
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-risk" checked> Sel riski</label>
-      <p>Taşkın risk alanlarını ve risk seviyelerini gösterir. İlk olarak bu katmanı inceleyebilirsiniz.</p>
-    </div>
-
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-depth"> Su derinliği</label>
-      <p>Olası taşkın sırasında suyun ulaşabileceği derinlikleri gösterir. Suyun nerelerde daha fazla birikebileceğini anlamaya yardımcı olur.</p>
-    </div>
-
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-hazard"> Taşkın tehlikesi</label>
-      <p>Taşkın tehlikesinin harita üzerindeki dağılımını gösterir. Risk alanlarını daha ayrıntılı incelemek için kullanılır.</p>
-    </div>
-
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-rivers"> Nehirler ve akarsular</label>
-      <p>Bölgedeki akarsu ağını gösterir. Taşkın alanlarıyla birlikte incelenebilir.</p>
-    </div>
-
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-evacuation-points"> Tahliye noktaları</label>
-      <p>Resmî veri servisinde kayıtlı tahliye noktalarını gösterir.</p>
-    </div>
-
-    <div class="layer-card">
-      <label><input type="checkbox" id="layer-evacuation-areas"> Tahliye alanları</label>
-      <p>Serviste tanımlanmış tahliye alanlarını gösterir. Her bölgede veri bulunmayabilir.</p>
-    </div>
-  </div>
-
   <div id="map"></div>
+  <div id="locationResult" class="result"></div>
 
   <h3>Resmî sel riski renkleri</h3>
   <div class="legend">
@@ -407,14 +377,13 @@ footer {
     <div class="legend-item"><span class="dot" style="background:#734c00"></span>Yüksek</div>
     <div class="legend-item"><span class="dot" style="background:#732600"></span>Çok yüksek</div>
     <div class="legend-item"><span class="dot" style="background:#8b52a3"></span>Diğer</div>
-    <div class="legend-item"><span class="dot" style="background:#92999d"></span>Veri gösterilmiyor</div>
   </div>
 
   <div class="notice">
     <strong>Harita verileri nasıl yorumlanmalı?</strong>
     <p>Q100, yıllık aşılma olasılığı yüzde 1 olan taşkın senaryosunu ifade eder. Taşkının tam 100 yılda bir gerçekleşeceği anlamına gelmez.</p>
-    <p>Gri alanlar düşük riskli alanlar değildir. Bu alanlarda ilgili katmanda gösterilebilir veri bulunmadığını ifade eder.</p>
-    <p>Harita Türkiye'ye odaklanır; ancak resmî taşkın verilerinin kapsadığı alan Türkiye'nin tamamı olmayabilir. Verisi olmayan bölgeler için risk seviyesi tahmin edilmez.</p>
+    <p>Haritadaki renkler resmî risk katmanındaki sınıfları gösterir. Bir konumda veri bulunmaması, o bölgenin risksiz olduğu anlamına gelmez.</p>
+    <p>Risk alanları yakınlaştırılmış harita görünümünde belirginleşir. Türkiye genelinde uzaktan bakıldığında poligonlar görünmeyebilir.</p>
   </div>
 
   <p class="small">Harita altlığı: OpenStreetMap. Taşkın verileri: Tarım ve Orman Bakanlığı Coğrafi Bilgi Sistemi.</p>
@@ -461,7 +430,7 @@ footer {
       </div>
     </div>
 
-    <button onclick="calculateRisk()">Değerlendirmeyi Gör</button>
+    <button type="button" onclick="calculateRisk()">Değerlendirmeyi Gör</button>
   </div>
 
   <div id="riskResult" class="result"></div>
@@ -581,7 +550,7 @@ footer {
       <label class="quiz-option"><input type="radio" name="t5" value="c"> Bütün akarsuları kapatarak</label>
     </div>
 
-    <button onclick="checkQuiz()">Testi Tamamla</button>
+    <button type="button" onclick="checkQuiz()">Testi Tamamla</button>
   </div>
 
   <div id="quizResult" class="result"></div>
@@ -597,7 +566,12 @@ footer {
 <script src="https://unpkg.com/esri-leaflet@3.0.15/dist/esri-leaflet.js"></script>
 
 <script>
+// ------------------------------------
 // TÜRKİYE HARİTASI
+// ------------------------------------
+
+const service =
+  'https://cbs1.tarimorman.gov.tr/server/rest/services/servisler_tum/MapServer';
 
 const turkeyBounds = L.latLngBounds(
   [35.7, 25.5],
@@ -605,69 +579,50 @@ const turkeyBounds = L.latLngBounds(
 );
 
 const map = L.map('map', {
-  minZoom: 5,
-  maxZoom: 17,
-  maxBounds: turkeyBounds,
-  maxBoundsViscosity: 1
+  minZoom:5,
+  maxZoom:17,
+  maxBounds:turkeyBounds,
+  maxBoundsViscosity:0.8
 });
 
 map.fitBounds(turkeyBounds);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap contributors',
+  attribution:'&copy; OpenStreetMap contributors',
   maxZoom:18
 }).addTo(map);
 
-// RESMÎ TAŞKIN VERİ SERVİSİ
+// ------------------------------------
+// RESMÎ SEL RİSK KATMANI
+// ------------------------------------
 
-const service =
-'https://cbs1.tarimorman.gov.tr/server/rest/services/servisler_tum/MapServer';
+const mapMessage = document.getElementById('mapMessage');
 
-const layerDefinitions = {
-  risk:2,
-  depth:5,
-  hazard:8,
-  evacuationPoints:10,
-  rivers:12,
-  evacuationAreas:13
-};
+let riskLayer = null;
 
-const activeLayers = {};
+if (L.esri && L.esri.dynamicMapLayer) {
+  riskLayer = L.esri.dynamicMapLayer({
+    url:service,
+    layers:[2],
+    opacity:0.82,
+    format:'png32',
+    transparent:true
+  });
 
-function toggleMapLayer(name, checked) {
-  if (checked) {
-    if (!activeLayers[name]) {
-      activeLayers[name] = L.esri.dynamicMapLayer({
-        url:service,
-        layers:[layerDefinitions[name]],
-        opacity:0.8,
-        f:'image'
-      });
-    }
-    activeLayers[name].addTo(map);
-  } else if (activeLayers[name]) {
-    map.removeLayer(activeLayers[name]);
-  }
+  riskLayer.addTo(map);
+
+  riskLayer.on('requesterror',function(){
+    mapMessage.textContent =
+      'Harita altlığı açık, ancak resmî risk katmanından yanıt alınamadı. Bir süre sonra tekrar deneyin.';
+  });
+} else {
+  mapMessage.textContent =
+    'Harita altlığı açıldı ancak resmî risk katmanı yüklenemedi.';
 }
 
-const layerControls = {
-  'layer-risk':'risk',
-  'layer-depth':'depth',
-  'layer-hazard':'hazard',
-  'layer-rivers':'rivers',
-  'layer-evacuation-points':'evacuationPoints',
-  'layer-evacuation-areas':'evacuationAreas'
-};
-
-Object.entries(layerControls).forEach(([id,name])=>{
-  document.getElementById(id).addEventListener('change',function(){
-    toggleMapLayer(name,this.checked);
-  });
-});
-
-toggleMapLayer('risk',true);
-
+// ------------------------------------
 // TÜRKİYE İLLERİ
+// ------------------------------------
 
 const provinces = [
 "Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya",
@@ -688,13 +643,31 @@ const provinces = [
 
 const cityList = document.getElementById('cities');
 
-provinces.forEach(city=>{
+provinces.forEach(function(city) {
   const option = document.createElement('option');
   option.value = city;
   cityList.appendChild(option);
 });
 
+// ------------------------------------
+// GÜVENLİ METİN GÖSTERİMİ
+// ------------------------------------
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g,function(char) {
+    return {
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char];
+  });
+}
+
+// ------------------------------------
 // KONUM ARAMA
+// ------------------------------------
 
 let selectedMarker = null;
 
@@ -702,15 +675,64 @@ async function searchLocation() {
   const city = document.getElementById('city').value.trim();
   const district = document.getElementById('district').value.trim();
   const neighborhood = document.getElementById('neighborhood').value.trim();
-  const message = document.getElementById('mapMessage');
+
   const button = document.getElementById('searchPlace');
+  const result = document.getElementById('locationResult');
 
   if (!city) {
-    message.textContent='Lütfen bir il adı girin.';
+    mapMessage.textContent = 'Lütfen il adını girin.';
     return;
   }
 
-  const query = [neighborhood,district,city,'Türkiye']
-    .filter(Boolean).join(', ');
+  const query = [
+    neighborhood,
+    district,
+    city,
+    'Türkiye'
+  ].filter(Boolean).join(', ');
 
-  message.textConte
+  button.disabled = true;
+  mapMessage.textContent = 'Konum aranıyor...';
+  result.style.display = 'none';
+
+  try {
+    const geocodeUrl =
+      'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
+      encodeURIComponent(query);
+
+    const response = await fetch(geocodeUrl, {
+      headers:{'Accept-Language':'tr'}
+    });
+
+    if (!response.ok) {
+      throw new Error('Konum arama hizmetine şu anda ulaşılamıyor.');
+    }
+
+    const places = await response.json();
+
+    if (!places.length) {
+      throw new Error('Konum bulunamadı. İl, ilçe veya mahalle adını kontrol edin.');
+    }
+
+    const place = places[0];
+    const lat = Number(place.lat);
+    const lon = Number(place.lon);
+
+    if (!turkeyBounds.contains([lat,lon])) {
+      throw new Error('Bulunan konum Türkiye haritasının dışında.');
+    }
+
+    map.setView([lat,lon],13);
+
+    if (selectedMarker) {
+      map.removeLayer(selectedMarker);
+    }
+
+    selectedMarker = L.marker([lat,lon]).addTo(map);
+
+    selectedMarker.bindPopup(
+      '<strong>' + escapeHtml(place.display_name) + '</strong>'
+    ).openPopup();
+
+    mapMessage.textContent =
+      'Konum bulundu. Res
