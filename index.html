@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sünger Şehir | Yağmur Suyunu Değere Dönüştür</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --primary: #1b6b5c;
@@ -29,35 +27,23 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; }
     .container { width: 92%; max-width: 1140px; margin: 0 auto; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1rem;
-    }
-
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; gap: 1rem; }
     .brand { font-weight: 800; font-size: 1.15rem; color: var(--primary); }
     .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; font-size: 0.94rem; color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
@@ -65,30 +51,18 @@
     .hero {
       background: linear-gradient(135deg, rgba(19, 78, 67, 0.9), rgba(43, 138, 158, 0.85)),
                   url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80") center/cover;
-      color: #fff;
-      padding: 5rem 0;
-      text-align: center;
+      color: #fff; padding: 5rem 0; text-align: center;
     }
-
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 780px; margin: 0.8rem auto 1rem; line-height: 1.18; }
     .hero p { max-width: 680px; margin: 0 auto 1.8rem; color: rgba(255, 255, 255, 0.92); }
     .hero-tag { display: inline-block; background: rgba(255, 255, 255, 0.16); padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.88rem; }
 
     .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.85rem 1.7rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      display: inline-block; background: var(--primary); color: #fff; border: none;
+      padding: 0.85rem 1.7rem; border-radius: 999px; font-weight: 600; cursor: pointer;
     }
-
-    .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn:hover { background: var(--primary-dark); }
     .btn-light { background: #fff; color: var(--primary-dark); }
-    .btn-light:hover { background: var(--primary-light); }
 
     section { padding: 4.2rem 0; }
     .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -141,7 +115,22 @@
     .map-controls { max-width: 820px; margin: 0 auto 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
     .map-input { flex: 1; min-width: 240px; padding: 0.85rem 1.1rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.96rem; background: var(--surface); color: var(--text); }
     .legend { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 0.92rem; color: var(--muted); }
-    #trMap { height: 430px; width: 100%; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); z-index: 1; }
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+    .map-svg { width: 100%; height: auto; border-radius: 10px; background: #eef6f5; }
+    .city-dot { cursor: pointer; stroke: #ffffff; stroke-width: 2.5; transition: transform 0.15s; }
+    .city-dot:hover { opacity: 0.85; }
+    .city-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .city-pill {
+      padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.88rem; cursor: pointer;
+    }
+    .city-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow); }
     footer { background: var(--primary-dark); color: rgba(255, 255, 255, 0.9); padding: 2.3rem 0; text-align: center; }
@@ -186,7 +175,7 @@
         <h2>Şehirler Yağmur Suyunu Nasıl Yönetebilir?</h2>
         <p>Sünger Şehir, doğanın suyu emme ve depolama özelliklerinden yararlanarak şehirlerin yağışlara karşı daha dirençli olmasını hedefleyen bir şehir planlama yaklaşımıdır.</p>
         <p>Geleneksel şehirlerde beton, asfalt ve diğer geçirimsiz yüzeyler yağmur suyunun toprağa ulaşmasını zorlaştırır. Yağış sırasında yüzeyde biriken su, altyapının kapasitesini aşarak su baskınlarına ve taşkınlara neden olabilir.</p>
-        <p>Sünger Şehir yaklaşımında yağmur bahçeleri, geçirgen kaldırımlar, yeşil alanlar ve yağmur suyu depoları gibi uygulamalar kullanılır. Böylece suyun bir bölümü toprağa geçer, bir bölümü depolanır ve ihtiyaç duyulduğunda yeniden kullanılabilir.</p>
+        <p>Sünger Şehir yaklaşımında yağmur bahçeleri, geçirgen kaldırımlar, yeşil alanlar ve yağmur suyu depoları gibi uygulamalar kullanılır.</p>
         <div class="highlight-box"><strong>Temel amaç:</strong> Yağmur suyunu yalnızca uzaklaştırılması gereken bir sorun olarak değil, korunması ve değerlendirilebilmesi gereken bir kaynak olarak ele almak.</div>
       </div>
       <div class="image-frame">
@@ -208,7 +197,7 @@
           <div class="card-body">
             <div class="step-label">01 / SUYUN TOPLANMASI</div>
             <h3>Geçirgen Zeminler</h3>
-            <p>Özel yapılı zeminler, yağmur suyunun yüzeyde birikmesini azaltır. Suyun zemin boşluklarından alt katmanlara geçmesine yardımcı olur.</p>
+            <p>Özel yapılı zeminler, yağmur suyunun yüzeyde birikmesini azaltır ve alt katmanlara geçişine yardımcı olur.</p>
           </div>
         </article>
         <article class="card">
@@ -216,7 +205,7 @@
           <div class="card-body">
             <div class="step-label">02 / SUYUN SÜZÜLMESİ</div>
             <h3>Yağmur Bahçeleri</h3>
-            <p>Bitkiler ve uygun toprak katmanları sayesinde yağmur suyu tutulur, süzülür ve toprağa daha kontrollü biçimde aktarılır.</p>
+            <p>Bitkiler ve toprak katmanları yağmur suyunu tutar, süzer ve toprağa kontrollü aktarır.</p>
           </div>
         </article>
         <article class="card">
@@ -224,13 +213,13 @@
           <div class="card-body">
             <div class="step-label">03 / SUYUN DEPOLANMASI</div>
             <h3>Yağmur Suyu Depoları</h3>
-            <p>Toplanan su depolarda biriktirilerek bahçe sulama ve uygun diğer kullanım alanlarında değerlendirilebilir.</p>
+            <p>Toplanan su depolarda biriktirilerek bahçe sulama gibi alanlarda değerlendirilir.</p>
           </div>
         </article>
       </div>
       <div class="model-box">
         <h3>Projemizdeki Modelin Çalışma Mantığı</h3>
-        <p>Oluşturduğumuz modelde şehir yüzeyine düşen suyun alt katmanlara geçmesi hedeflenmektedir. Üst bölümdeki sünger ve geçirgen yüzey, suyun hareketini temsil eder. Alt bölümde bulunan çakıl ve taş katmanları suyun süzülmesine yardımcı olur. Bu katmanların altında yer alan depo, süzülen suyun biriktirilmesini temsil eder. Depolanan su, bir boru yardımıyla seraya aktarılabilecek şekilde tasarlanmıştır. Böylece yağmur suyunun yeniden kullanılması gösterilmektedir.</p>
+        <p>Üstteki sünger ve geçirgen yüzey suyun hareketini, alttaki çakıl/taş katmanları süzülmeyi, depo ise biriktirmeyi temsil eder; su boruyla seraya aktarılır.</p>
       </div>
     </div>
   </section>
@@ -240,7 +229,6 @@
       <div class="section-header">
         <div class="eyebrow">İki farklı şehir yaklaşımı</div>
         <h2>Geleneksel Şehir ve Sünger Şehir</h2>
-        <p>Yağmur suyunun yönetilme biçimi, iki şehir yaklaşımı arasındaki temel farkı oluşturur.</p>
       </div>
       <div class="grid-2">
         <div class="card compare-card traditional">
@@ -249,7 +237,6 @@
             <li>Beton ve asfalt gibi geçirimsiz yüzeyler yaygındır.</li>
             <li>Yağmur suyunun büyük bölümü yüzeyden akarak uzaklaşır.</li>
             <li>Yoğun yağışlarda altyapı üzerinde baskı oluşabilir.</li>
-            <li>Yağmur suyunun yeniden kullanımı sınırlı kalabilir.</li>
             <li>Yüzeyde su birikmesi ve taşkın riski artabilir.</li>
           </ul>
         </div>
@@ -258,8 +245,7 @@
           <ul>
             <li>Geçirgen yüzeyler ve yeşil alanlar kullanılır.</li>
             <li>Yağmur suyunun toprağa sızması desteklenir.</li>
-            <li>Su depolanarak kontrollü biçimde yönetilebilir.</li>
-            <li>Yağmur suyu uygun alanlarda yeniden kullanılabilir.</li>
+            <li>Su depolanarak yeniden kullanılabilir.</li>
             <li>Yüzey akışının azaltılması hedeflenir.</li>
           </ul>
         </div>
@@ -272,7 +258,6 @@
       <div class="section-header">
         <div class="eyebrow">Mahalleni değerlendir</div>
         <h2>Mahallemde Sel Riski Ne Düzeyde?</h2>
-        <p>Aşağıdaki soruları yaşadığın çevreyi düşünerek yanıtla. Bu anket genel farkındalık amaçlıdır; resmî bir afet veya mühendislik analizi değildir.</p>
       </div>
       <form id="riskForm" class="form-wrap">
         <div class="q-card">
@@ -284,7 +269,7 @@
           </div>
         </div>
         <div class="q-card">
-          <h3>2. Mahallende yağmur suyunun akışını engelleyebilecek tıkanmış giderler görüyor musun?</h3>
+          <h3>2. Tıkanmış giderler görüyor musun?</h3>
           <div class="options">
             <label class="option-label"><input type="radio" name="r2" value="2" /> Evet</label>
             <label class="option-label"><input type="radio" name="r2" value="0" /> Hayır</label>
@@ -292,7 +277,7 @@
           </div>
         </div>
         <div class="q-card">
-          <h3>3. Mahallende yeşil alanlar ve yağmur suyunun toprağa sızabileceği açık alanlar yeterli mi?</h3>
+          <h3>3. Yeşil alanlar ve açık alanlar yeterli mi?</h3>
           <div class="options">
             <label class="option-label"><input type="radio" name="r3" value="0" /> Evet</label>
             <label class="option-label"><input type="radio" name="r3" value="2" /> Hayır</label>
@@ -300,7 +285,7 @@
           </div>
         </div>
         <div class="q-card">
-          <h3>4. Daha önce yaşadığın bölgede yoğun yağış nedeniyle su baskını yaşandı mı?</h3>
+          <h3>4. Daha önce su baskını yaşandı mı?</h3>
           <div class="options">
             <label class="option-label"><input type="radio" name="r4" value="2" /> Evet</label>
             <label class="option-label"><input type="radio" name="r4" value="0" /> Hayır</label>
@@ -320,55 +305,50 @@
       <div class="section-header">
         <div class="eyebrow">Bilgini ölç</div>
         <h2>Sünger Şehir Bilgi Testi</h2>
-        <p>Beş soruluk testi tamamla; sonuçta doğru ve yanlış yanıtlarını açıklamalarıyla gör.</p>
       </div>
       <form id="quizForm" class="form-wrap">
         <div class="q-card">
           <h3>1. Sünger Şehir yaklaşımının temel amacı nedir?</h3>
           <div class="options">
-            <label class="option-label"><input type="radio" name="q1" value="a" /> Yağmur suyunu mümkün olduğunca hızlı uzaklaştırmak</label>
-            <label class="option-label"><input type="radio" name="q1" value="b" /> Yağmur suyunu tutmak, süzmek ve yeniden değerlendirmek</label>
-            <label class="option-label"><input type="radio" name="q1" value="c" /> Şehirlerde beton yüzeyleri artırmak</label>
+            <label class="option-label"><input type="radio" name="q1" value="a" /> Hızlı uzaklaştırmak</label>
+            <label class="option-label"><input type="radio" name="q1" value="b" /> Tutmak, süzmek ve yeniden değerlendirmek</label>
+            <label class="option-label"><input type="radio" name="q1" value="c" /> Betonu artırmak</label>
           </div>
           <div class="feedback" id="fb-q1"></div>
         </div>
         <div class="q-card">
-          <h3>2. Geçirgen zeminlerin en önemli işlevi nedir?</h3>
+          <h3>2. Geçirgen zeminlerin işlevi nedir?</h3>
           <div class="options">
-            <label class="option-label"><input type="radio" name="q2" value="a" /> Suyun zeminden geçerek alt katmanlara ulaşmasını sağlamak</label>
-            <label class="option-label"><input type="radio" name="q2" value="b" /> Yağmur suyunun buharlaşmasını hızlandırmak</label>
-            <label class="option-label"><input type="radio" name="q2" value="c" /> Suyun yüzeyde birikmesini sağlamak</label>
+            <label class="option-label"><input type="radio" name="q2" value="a" /> Suyun alt katmanlara sızmasını sağlamak</label>
+            <label class="option-label"><input type="radio" name="q2" value="b" /> Buharlaşmayı hızlandırmak</label>
+            <label class="option-label"><input type="radio" name="q2" value="c" /> Yüzeyde biriktirmek</label>
           </div>
           <div class="feedback" id="fb-q2"></div>
         </div>
         <div class="q-card">
-          <h3>3. Yağmur suyu depolarında biriktirilen su nerelerde kullanılabilir?</h3>
+          <h3>3. Depolanan yağmur suyu nerede kullanılır?</h3>
           <div class="options">
-            <label class="option-label"><input type="radio" name="q3" value="a" /> Yalnızca içme suyu olarak</label>
-            <label class="option-label"><input type="radio" name="q3" value="b" /> Hiçbir alanda kullanılamaz</label>
-            <label class="option-label"><input type="radio" name="q3" value="c" /> Uygun koşullarda bahçe ve bitki sulamasında</label>
+            <label class="option-label"><input type="radio" name="q3" value="a" /> Yalnızca içme suyu</label>
+            <label class="option-label"><input type="radio" name="q3" value="b" /> Hiçbir yerde</label>
+            <label class="option-label"><input type="radio" name="q3" value="c" /> Bahçe ve bitki sulamasında</label>
           </div>
           <div class="feedback" id="fb-q3"></div>
         </div>
         <div class="q-card">
-          <h3>4. Beton ve asfalt gibi geçirimsiz yüzeylerin yaygın olması hangi duruma yol açabilir?</h3>
+          <h3>4. Geçirimsiz yüzeyler neye yol açar?</h3>
           <div class="options">
-            <label class="option-label"><input type="radio" name="q4" value="a" /> Suyun toprağa daha kolay sızmasına</label>
-            <label class="option-label"><input type="radio" name="q4" value="b" /> Yüzey akışının ve su birikmesi riskinin artmasına</label>
-            <label class="option-label"><input type="radio" name="q4" value="c" /> Yağış miktarının azalmasına</label>
+            <label class="option-label"><input type="radio" name="q4" value="a" /> Kolay sızmaya</label>
+            <label class="option-label"><input type="radio" name="q4" value="b" /> Yüzey akışı ve taşkın riskinin artmasına</label>
+            <label class="option-label"><input type="radio" name="q4" value="c" /> Yağışın azalmasına</label>
           </div>
           <div class="feedback" id="fb-q4"></div>
         </div>
         <div class="q-card">
-          <h3>5. Sünger Şehir uygulamaları hangi konuda fayda sağlamayı hedefler?</h3>
+          <h3>5. Sünger Şehir neyi hedefler?</h3>
           <div class="options">
-            <label class="option-label"><input type="radio" name="q5" value="a" /> Şehirlerdeki yeşil alanları azaltmak</label>
-            <label class="optio
-                        <h3>5. Sünger Şehir uygulamaları hangi konuda fayda sağlamayı hedefler?</h3>
-          <div class="options">
-            <label class="option-label"><input type="radio" name="q5" value="a" /> Şehirlerdeki yeşil alanları azaltmak</label>
-            <label class="option-label"><input type="radio" name="q5" value="b" /> Yağmur suyunun tamamını kanalizasyona yönlendirmek</label>
-            <label class="option-label"><input type="radio" name="q5" value="c" /> Yağmur suyunu daha verimli yönetmek ve taşkın etkilerini azaltmak</label>
+            <label class="option-label"><input type="radio" name="q5" value="a" /> Yeşil alanı azaltmayı</label>
+            <label class="option-label"><input type="radio" name="q5" value="b" /> Tamamını kanalizasyona vermeyi</label>
+            <label class="option-label"><input type="radio" name="q5" value="c" /> Suyu verimli yönetip taşkın etkisini azaltmayı</label>
           </div>
           <div class="feedback" id="fb-q5"></div>
         </div>
@@ -385,121 +365,11 @@
       <div class="section-header">
         <div class="eyebrow">Uygulamalardan örnekler</div>
         <h2>Sünger Şehir Uygulamaları</h2>
-        <p>Yağmur suyu yönetimi, yeşil alan ve kentsel su döngüsüyle ilişkili fotoğraf örnekleri.</p>
       </div>
       <div class="grid-3">
         <article class="card">
           <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Yeşil Alanlar" />
-          <div class="card-body"><h3>Yeşil Alanlar</h3><p>Bitkiler ve geçirgen toprak, yağmur suyunun tutulmasına yardımcı olabilir.</p></div>
+          <div class="card-body"><h3>Yeşil Alanlar</h3><p>Bitkiler ve geçirgen toprak suyu tutar.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Geçirgen Yüzeyler" />
-          <div class="card-body"><h3>Geçirgen Yüzeyler</h3><p>Uygun zemin tasarımları yüzey akışını azaltmaya yardımcı olur.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=80" alt="Yağmur Suyu" />
-          <div class="card-body"><h3>Yağmur Suyu</h3><p>Yağışın toplanması ve uygun biçimde değerlendirilmesi su kaynaklarını destekler.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="harita">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">Türkiye Haritası</div>
-        <h2>Şehrinde Sel Riski Ne Renk?</h2>
-        <p>İl veya ilçe seçerek haritada yerini görebilir, genel sel risk seviyesini ve bölgeye özel Sünger Şehir önerilerini inceleyebilirsin.</p>
-      </div>
-
-      <div class="map-controls">
-        <input type="text" id="citySearch" class="map-input" list="cityList" placeholder="İl veya ilçe yaz (örn: Samsun, Bafra, Amasya, Çorum...)" />
-        <datalist id="cityList"></datalist>
-        <button type="button" class="btn" id="searchCityBtn">Haritada Göster</button>
-      </div>
-
-      <div class="legend">
-        <span><strong style="color: #c0392b;">●</strong> Yüksek Risk</span>
-        <span><strong style="color: #d97706;">●</strong> Orta Risk</span>
-        <span><strong style="color: #1e7e4f;">●</strong> Düşük Risk</span>
-      </div>
-
-      <div id="trMap"></div>
-
-      <div id="cityInfoCard" class="result-box show" style="margin-top: 1.5rem; background: var(--surface);">
-        <h3>Bir şehir veya ilçe seç ya da haritadaki noktalara tıkla</h3>
-        <p style="color: var(--muted);">Haritada gösterilen renkler, genel iklim ve yağış özelliklerine dayalı farkındalık amaçlı örnek verilerdir; resmî afet haritası yerine geçmez.</p>
-      </div>
-
-      <div class="grid-3" style="margin-top: 2rem;">
-        <div class="pillar"><h3>Su Yönetimi</h3><p>Yağmur suyunun toplanması ve yeniden kullanılması desteklenir.</p></div>
-        <div class="pillar"><h3>Doğal Alanlar</h3><p>Yeşil alanların ve toprağın suyu emme kapasitesinin korunması hedeflenir.</p></div>
-        <div class="pillar"><h3>Dirençli Şehirler</h3><p>Yoğun yağışların oluşturabileceği risklerin azaltılmasına katkı sağlanır.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <strong>SÜNGER ŞEHİR</strong>
-      <p>Yağmur suyunu koru, geleceği dönüştür.</p>
-      <p>Farkındalık ve sürdürülebilir şehirler için hazırlanmıştır.</p>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("riskBtn").addEventListener("click", () => {
-      const names = ["r1", "r2", "r3", "r4"];
-      let score = 0, missing = 0;
-      names.forEach((n) => {
-        const el = document.querySelector(`input[name="${n}"]:checked`);
-        if (!el) missing++; else score += parseInt(el.value, 10);
-      });
-      const box = document.getElementById("riskResult");
-      box.className = "result-box show";
-      if (missing) {
-        box.classList.add("result-mid");
-        box.innerHTML = `<h3>Eksik Yanıt</h3><p>Lütfen ${missing} soruyu daha yanıtla.</p>`;
-        return;
-      }
-      if (score <= 2) {
-        box.classList.add("result-low");
-        box.innerHTML = `<h3>Düşük Risk (${score}/8)</h3><p>Mahallende su birikmesi ve taşkın riski görece düşük görünüyor.</p>`;
-      } else if (score <= 5) {
-        box.classList.add("result-mid");
-        box.innerHTML = `<h3>Orta Risk (${score}/8)</h3><p>Yoğun yağışlarda bazı noktalarda su birikmesi riski oluşabilir.</p>`;
-      } else {
-        box.classList.add("result-high");
-        box.innerHTML = `<h3>Yüksek Risk (${score}/8)</h3><p>Su baskını riski yüksek; gider bakımı ve geçirgen yüzeyler öncelikli değerlendirilmeli.</p>`;
-      }
-    });
-
-    const key = {
-      q1: { c: "b", exp: "Sünger Şehir suyu tutmayı, süzmeyi ve yeniden değerlendirmeyi amaçlar." },
-      q2: { c: "a", exp: "Geçirgen zeminler suyun alt katmanlara sızmasını sağlar." },
-      q3: { c: "c", exp: "Depolanan yağmur suyu uygun koşullarda bahçe ve bitki sulamasında kullanılır." },
-      q4: { c: "b", exp: "Geçirimsiz yüzeyler yüzey akışını ve su birikmesi riskini artırır." },
-      q5: { c: "c", exp: "Amaç suyu verimli yönetmek ve taşkın etkilerini azaltmaktır." }
-    };
-
-    document.getElementById("quizBtn").addEventListener("click", () => {
-      let correct = 0, missing = 0;
-      document.querySelectorAll("#quizForm .option-label").forEach((l) => l.classList.remove("correct-choice", "wrong-choice"));
-      Object.keys(key).forEach((q) => {
-        const sel = document.querySelector(`input[name="${q}"]:checked`);
-        const fb = document.getElementById(`fb-${q}`);
-        const { c, exp } = key[q];
-        if (!sel) { missing++; fb.className = "feedback show bad"; fb.textContent = "Bu soruyu yanıtlamadın."; return; }
-        document.querySelector(`input[name="${q}"][value="${c}"]`).parentElement.classList.add("correct-choice");
-        if (sel.value === c) { correct++; fb.className = "feedback show ok"; fb.textContent = `Doğru! ${exp}`; }
-        else { sel.parentElement.classList.add("wrong-choice"); fb.className = "feedback show bad"; fb.textContent = `Yanlış. ${exp}`; }
-      });
-      const box = document.getElementById("quizResult");
-      box.className = "result-box show";
-      box.classList.add(correct === 5 ? "result-low" : correct >= 3 ? "result-mid" : "result-high");
-      box.innerHTML = `<h3>Sonuç: ${correct}/5 Doğru</h3><p>${missing ? missing + " soru boş bırakıldı. " : ""}Açıklamaları yukarıda inceleyebilirsin.</p>`;
-    });
-
-    const cityRiskData = [
-      { name: "Rize", lat: 41.0201, lng: 40.5234, level: "Yüksek", color: "#c0392b", cls
-
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Geç
