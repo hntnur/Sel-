@@ -1,1 +1,156 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahallem Ne Kadar Riskli?</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #edf5f1;
+  margin: 0;
+  color: #203b32;
+}
+header {
+  background: #176b50;
+  color: white;
+  padding: 28px 18px;
+  text-align: center;
+}
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0001;
+}
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #cbd9d1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #176b50;
+  color: white;
+  border: 0;
+  margin-top: 24px;
+  font-weight: bold;
+}
+#sonuc {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  display: none;
+  background: #e4f2e9;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌧️ Mahallem Ne Kadar Riskli?</h1>
+<p>Mahalleni değerlendir, sel riskini tanı.</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Mahalle değerlendirmesi</h2>
+<p>Mahallen hakkında aşağıdaki soruları yanıtla.</p>
+
+<label>İl</label>
+<input id="il" placeholder="Örneğin Amasya">
+
+<label>İlçe</label>
+<input id="ilce" placeholder="İlçeni yaz">
+
+<label>Mahalle</label>
+<input id="mahalle" placeholder="Mahalleni yaz">
+
+<label>Yoğun yağışta sokaklarda su birikiyor mu?</label>
+<select id="s1">
+<option value="0">Hayır</option>
+<option value="1">Bazen</option>
+<option value="2">Evet</option>
+</select>
+
+<label>Mahallende yeşil alan az mı?</label>
+<select id="s2">
+<option value="0">Hayır</option>
+<option value="1">Biraz</option>
+<option value="2">Evet</option>
+</select>
+
+<label>Yağmur suyu giderleri yetersiz mi?</label>
+<select id="s3">
+<option value="0">Hayır</option>
+<option value="1">Bilmiyorum</option>
+<option value="2">Evet</option>
+</select>
+
+<label>Mahallende geçmişte su baskını yaşandı mı?</label>
+<select id="s4">
+<option value="0">Hayır</option>
+<option value="1">Bilmiyorum</option>
+<option value="2">Evet</option>
+</select>
+
+<button onclick="degerlendir()">Mahallemi değerlendir</button>
+
+<div id="sonuc"></div>
+</div>
+</main>
+
+<script>
+function degerlendir() {
+ const il = document.getElementById("il").value.trim();
+ const ilce = document.getElementById("ilce").value.trim();
+ const mahalle = document.getElementById("mahalle").value.trim();
+
+ if (!il || !ilce || !mahalle) {
+   alert("Lütfen il, ilçe ve mahalle bilgilerini gir.");
+   return;
+ }
+
+ const puan =
+   Number(document.getElementById("s1").value) +
+   Number(document.getElementById("s2").value) +
+   Number(document.getElementById("s3").value) +
+   Number(document.getElementById("s4").value);
+
+ let seviye = "Düşük";
+ let oneriler = "Mahallendeki yeşil alanları ve yağmur suyu giderlerini korumak önemlidir.";
+
+ if (puan >= 3) seviye = "Orta";
+ if (puan >= 6) seviye = "Yüksek";
+
+ if (puan >= 3) {
+   oneriler = "Geçirgen zeminler, yağmur bahçeleri ve yağmur suyu depoları değerlendirilebilir.";
+ }
+
+ document.getElementById("sonuc").style.display = "block";
+ document.getElementById("sonuc").innerHTML =
+   "<h3>Değerlendirme sonucu</h3>" +
+   "<b>" + il + " / " + ilce + " / " + mahalle + "</b>" +
+   "<p>Ön değerlendirme: " + seviye + "</p>" +
+   "<p>" + oneriler + "</p>" +
+   "<small>Bu sonuç yalnızca verilen yanıtlara dayalı örnek bir ön değerlendirmedir. Resmî sel riski ölçümü değildir.</small>";
+}
+</script>
+
+</body>
+</html>
+
