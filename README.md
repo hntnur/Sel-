@@ -1,2 +1,0 @@
-# Sel-
-Sel riski
