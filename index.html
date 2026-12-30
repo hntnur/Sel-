@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sünger Şehir | Yağmur Suyunu Değere Dönüştür</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --primary: #1b6b5c;
@@ -24,41 +26,69 @@
       --radius: 14px;
       --shadow: 0 8px 24px rgba(19, 78, 67, 0.08);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
+
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; }
     .container { width: 92%; max-width: 1140px; margin: 0 auto; }
 
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; gap: 1rem; }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
     .brand { font-weight: 800; font-size: 1.15rem; color: var(--primary); }
     .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; font-size: 0.94rem; color: var(--muted); }
     .nav-links a:hover { color: var(--primary); }
 
     .hero {
-      background: linear-gradient(135deg, rgba(19,78,67,0.9), rgba(43,138,158,0.85)),
+      background: linear-gradient(135deg, rgba(19, 78, 67, 0.9), rgba(43, 138, 158, 0.85)),
                   url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80") center/cover;
-      color: #fff; padding: 5rem 0; text-align: center;
+      color: #fff;
+      padding: 5rem 0;
+      text-align: center;
     }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 780px; margin: 0.8rem auto 1rem; line-height: 1.18; }
-    .hero p { max-width: 680px; margin: 0 auto 1.8rem; color: rgba(255,255,255,0.92); }
-    .hero-tag { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.88rem; }
 
-    .btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 0.85rem 1.7rem; border-radius: 999px; font-weight: 600; cursor: pointer; }
-    .btn:hover { background: var(--primary-dark); }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 780px; margin: 0.8rem auto 1rem; line-height: 1.18; }
+    .hero p { max-width: 680px; margin: 0 auto 1.8rem; color: rgba(255, 255, 255, 0.92); }
+    .hero-tag { display: inline-block; background: rgba(255, 255, 255, 0.16); padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.88rem; }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-light:hover { background: var(--primary-light); }
 
     section { padding: 4.2rem 0; }
     .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -104,16 +134,22 @@
     .form-actions { text-align: center; }
     .result-box { margin-top: 1.2rem; padding: 1.4rem; border-radius: var(--radius); display: none; border: 1px solid var(--border); }
     .result-box.show { display: block; }
-    .result-low { background: var(--success-bg); color: #145334; }
-    .result-mid { background: var(--warn-bg); color: #7c520d; }
-    .result-high { background: var(--danger-bg); color: #8a251b; }
+    .result-low { background: var(--success-bg); color: #145334; border-color: #9dd4b5; }
+    .result-mid { background: var(--warn-bg); color: #7c520d; border-color: #ebd094; }
+    .result-high { background: var(--danger-bg); color: #8a251b; border-color: #ebb2ab; }
+
+    .map-controls { max-width: 820px; margin: 0 auto 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .map-input { flex: 1; min-width: 240px; padding: 0.85rem 1.1rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.96rem; background: var(--surface); color: var(--text); }
+    .legend { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 0.92rem; color: var(--muted); }
+    #trMap { height: 430px; width: 100%; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); z-index: 1; }
 
     .pillar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; box-shadow: var(--shadow); }
-    footer { background: var(--primary-dark); color: rgba(255,255,255,0.9); padding: 2.3rem 0; text-align: center; }
+    footer { background: var(--primary-dark); color: rgba(255, 255, 255, 0.9); padding: 2.3rem 0; text-align: center; }
 
     @media (max-width: 860px) {
       .split, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .navbar { flex-direction: column; align-items: flex-start; }
+      .image-frame { height: 260px; }
     }
   </style>
 </head>
@@ -129,6 +165,7 @@
         <a href="#anket">Risk Anketi</a>
         <a href="#test">Bilgi Testi</a>
         <a href="#galeri">Galeri</a>
+        <a href="#harita">Harita</a>
       </nav>
     </div>
   </header>
@@ -277,7 +314,8 @@
       </form>
     </div>
   </section>
-    <section id="test">
+
+  <section id="test">
     <div class="container">
       <div class="section-header">
         <div class="eyebrow">Bilgini ölç</div>
@@ -325,119 +363,4 @@
           <h3>5. Sünger Şehir uygulamaları hangi konuda fayda sağlamayı hedefler?</h3>
           <div class="options">
             <label class="option-label"><input type="radio" name="q5" value="a" /> Şehirlerdeki yeşil alanları azaltmak</label>
-            <label class="option-label"><input type="radio" name="q5" value="b" /> Yağmur suyunun tamamını kanalizasyona yönlendirmek</label>
-            <label class="option-label"><input type="radio" name="q5" value="c" /> Yağmur suyunu daha verimli yönetmek ve taşkın etkilerini azaltmak</label>
-          </div>
-          <div class="feedback" id="fb-q5"></div>
-        </div>
-        <div class="form-actions">
-          <button type="button" class="btn" id="quizBtn">Testi Değerlendir</button>
-        </div>
-        <div id="quizResult" class="result-box"></div>
-      </form>
-    </div>
-  </section>
-
-  <section id="galeri" class="section-alt">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">Uygulamalardan örnekler</div>
-        <h2>Sünger Şehir Uygulamaları</h2>
-        <p>Yağmur suyu yönetimi, yeşil alan ve kentsel su döngüsüyle ilişkili fotoğraf örnekleri.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Yeşil Alanlar" />
-          <div class="card-body"><h3>Yeşil Alanlar</h3><p>Bitkiler ve geçirgen toprak, yağmur suyunun tutulmasına yardımcı olabilir.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Geçirgen Yüzeyler" />
-          <div class="card-body"><h3>Geçirgen Yüzeyler</h3><p>Uygun zemin tasarımları yüzey akışını azaltmaya yardımcı olur.</p></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=80" alt="Yağmur Suyu" />
-          <div class="card-body"><h3>Yağmur Suyu</h3><p>Yağışın toplanması ve uygun biçimde değerlendirilmesi su kaynaklarını destekler.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="harita">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow">Geleceğin şehirleri</div>
-        <h2>Suya Karşı Değil, Suyla Birlikte Yaşayan Şehirler</h2>
-        <p>Sünger Şehir yaklaşımı, şehirlerin doğal su döngüsüne uyum sağlamasını hedefler.</p>
-      </div>
-      <div class="grid-3">
-        <div class="pillar"><h3>Su Yönetimi</h3><p>Yağmur suyunun toplanması ve yeniden kullanılması desteklenir.</p></div>
-        <div class="pillar"><h3>Doğal Alanlar</h3><p>Yeşil alanların ve toprağın suyu emme kapasitesinin korunması hedeflenir.</p></div>
-        <div class="pillar"><h3>Dirençli Şehirler</h3><p>Yoğun yağışların oluşturabileceği risklerin azaltılmasına katkı sağlanır.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <strong>SÜNGER ŞEHİR</strong>
-      <p>Yağmur suyunu koru, geleceği dönüştür.</p>
-      <p>Farkındalık ve sürdürülebilir şehirler için hazırlanmıştır.</p>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("riskBtn").addEventListener("click", () => {
-      const names = ["r1", "r2", "r3", "r4"];
-      let score = 0, missing = 0;
-      names.forEach((n) => {
-        const el = document.querySelector(`input[name="${n}"]:checked`);
-        if (!el) missing++; else score += parseInt(el.value, 10);
-      });
-      const box = document.getElementById("riskResult");
-      box.className = "result-box show";
-      if (missing) {
-        box.classList.add("result-mid");
-        box.innerHTML = `<h3>Eksik Yanıt</h3><p>Lütfen ${missing} soruyu daha yanıtla.</p>`;
-        return;
-      }
-      if (score <= 2) {
-        box.classList.add("result-low");
-        box.innerHTML = `<h3>Düşük Risk (${score}/8)</h3><p>Mahallende su birikmesi ve taşkın riski görece düşük görünüyor.</p>`;
-      } else if (score <= 5) {
-        box.classList.add("result-mid");
-        box.innerHTML = `<h3>Orta Risk (${score}/8)</h3><p>Yoğun yağışlarda bazı noktalarda su birikmesi riski oluşabilir.</p>`;
-      } else {
-        box.classList.add("result-high");
-        box.innerHTML = `<h3>Yüksek Risk (${score}/8)</h3><p>Su baskını riski yüksek; gider bakımı ve geçirgen yüzeyler öncelikli değerlendirilmeli.</p>`;
-      }
-    });
-
-    const key = {
-      q1: { c: "b", exp: "Sünger Şehir suyu tutmayı, süzmeyi ve yeniden değerlendirmeyi amaçlar." },
-      q2: { c: "a", exp: "Geçirgen zeminler suyun alt katmanlara sızmasını sağlar." },
-      q3: { c: "c", exp: "Depolanan yağmur suyu uygun koşullarda bahçe ve bitki sulamasında kullanılır." },
-      q4: { c: "b", exp: "Geçirimsiz yüzeyler yüzey akışını ve su birikmesi riskini artırır." },
-      q5: { c: "c", exp: "Amaç suyu verimli yönetmek ve taşkın etkilerini azaltmaktır." }
-    };
-
-    document.getElementById("quizBtn").addEventListener("click", () => {
-      let correct = 0, missing = 0;
-      document.querySelectorAll("#quizForm .option-label").forEach((l) => l.classList.remove("correct-choice", "wrong-choice"));
-      Object.keys(key).forEach((q) => {
-        const sel = document.querySelector(`input[name="${q}"]:checked`);
-        const fb = document.getElementById(`fb-${q}`);
-        const { c, exp } = key[q];
-        if (!sel) { missing++; fb.className = "feedback show bad"; fb.textContent = "Bu soruyu yanıtlamadın."; return; }
-        document.querySelector(`input[name="${q}"][value="${c}"]`).parentElement.classList.add("correct-choice");
-        if (sel.value === c) { correct++; fb.className = "feedback show ok"; fb.textContent = `Doğru! ${exp}`; }
-        else { sel.parentElement.classList.add("wrong-choice"); fb.className = "feedback show bad"; fb.textContent = `Yanlış. ${exp}`; }
-      });
-      const box = document.getElementById("quizResult");
-      box.className = "result-box show";
-      box.classList.add(correct === 5 ? "result-low" : correct >= 3 ? "result-mid" : "result-high");
-      box.innerHTML = `<h3>Sonuç: ${correct}/5 Doğru</h3><p>${missing ? missing + " soru boş bırakıldı. " : ""}Açıklamaları yukarıda inceleyebilirsin.</p>`;
-    });
-  </script>
-</body>
-</html>
-
+            <label class="optio
