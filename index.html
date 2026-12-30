@@ -1,421 +1,196 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sünger Şehir yaklaşımını keşfedin: yağmur suyunu tutan, süzen, depolayan ve yeniden kullanan sürdürülebilir şehir uygulamaları.">
-  <meta name="theme-color" content="#173f35">
-  <title>Sünger Şehir | Yağmur Suyunu Değere Dönüştür</title>
-  <style>
-    :root {
-      --forest: #173f35;
-      --forest-2: #245749;
-      --leaf: #6d9276;
-      --sage: #e8f0e8;
-      --cream: #f7f7f1;
-      --paper: #ffffff;
-      --ink: #263d35;
-      --muted: #687a70;
-      --line: #dce6dc;
-      --gold: #c4a36a;
-      --shadow: 0 16px 42px rgba(23, 63, 53, .09);
-      --radius: 20px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.7;
-    }
-    img { display: block; width: 100%; max-width: 100%; }
-    a { color: inherit; }
-    button, input { font: inherit; }
-    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(220,230,220,.9);
-    }
-    .nav-wrap {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 26px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--forest);
-      text-decoration: none;
-      font-weight: 850;
-      letter-spacing: .03em;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: var(--sage);
-    }
-    .brand-mark svg { width: 23px; height: 23px; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(12px, 2vw, 24px);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a {
-      color: #4f675b;
-      font-size: 13px;
-      font-weight: 750;
-      text-decoration: none;
-      white-space: nowrap;
-      padding: 9px 0;
-      border-bottom: 2px solid transparent;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible {
-      color: var(--forest);
-      border-color: var(--gold);
-    }
-
-    .hero {
-      min-height: 610px;
-      display: flex;
-      align-items: center;
-      color: white;
-      background-image:
-        linear-gradient(90deg, rgba(15,48,40,.88) 0%, rgba(15,48,40,.65) 48%, rgba(15,48,40,.12) 100%),
-        url("https://uploads.diariodopara.com.br/imagens/2026/06/ChatGPT-Image-2-de-jun.-de-2026-17_00_17-1000x667.png");
-      background-size: cover;
-      background-position: center;
-    }
-    .hero-content { max-width: 720px; padding: 90px 0 100px; }
-    .eyebrow {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    .hero h1 {
-      margin: 16px 0 18px;
-      font-size: clamp(42px, 7vw, 78px);
-      line-height: 1.04;
-      letter-spacing: -.045em;
-      max-width: 760px;
-    }
-    .hero p { max-width: 630px; color: rgba(255,255,255,.9); font-size: clamp(16px, 2vw, 19px); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 9px;
-      min-height: 48px;
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 22px;
-      color: white;
-      background: var(--forest-2);
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); background: var(--forest); box-shadow: 0 9px 24px rgba(0,0,0,.12); }
-    .button-light { background: #f4f5ec; color: var(--forest); }
-    .button-light:hover { background: white; }
-    .button-outline { color: var(--forest); border: 1px solid var(--line); background: white; }
-    .button-outline:hover { background: var(--sage); }
-
-    section { padding: 94px 0; }
-    .section-head { max-width: 760px; margin-bottom: 38px; }
-    .section-head h2 {
-      margin: 10px 0 12px;
-      color: var(--forest);
-      font-size: clamp(29px, 4.5vw, 46px);
-      line-height: 1.13;
-      letter-spacing: -.035em;
-    }
-    .section-head p { margin: 0; color: var(--muted); font-size: 16px; }
-    .section-kicker { color: var(--gold); font-size: 11px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
-
-    .intro-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
-    .intro-copy p { color: var(--muted); }
-    .intro-copy .lead { color: var(--ink); font-size: 19px; line-height: 1.7; }
-    .image-frame { overflow: hidden; border-radius: var(--radius); background: var(--sage); box-shadow: var(--shadow); }
-    .image-frame img { height: 390px; object-fit: cover; transition: transform .5s ease; }
-    .image-frame:hover img { transform: scale(1.035); }
-    .inline-note {
-      margin-top: 25px;
-      padding: 18px 20px;
-      border-left: 4px solid var(--gold);
-      border-radius: 0 12px 12px 0;
-      color: #536a5d;
-      background: #edf2e9;
-      font-size: 14px;
-    }
-
-    .how-section { background: #eef3ec; }
-    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
-    .image-card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: white;
-      box-shadow: 0 9px 28px rgba(23,63,53,.055);
-    }
-    .image-card img { height: 220px; object-fit: cover; background: var(--sage); }
-    .image-card-body { padding: 23px; }
-    .step-label { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: .18em; }
-    .image-card h3 { color: var(--forest); margin: 8px 0; font-size: 21px; }
-    .image-card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .model-panel {
-      margin-top: 30px;
-      padding: clamp(22px, 4vw, 38px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: white;
-      box-shadow: var(--shadow);
-    }
-    .model-panel h3 { color: var(--forest); margin-top: 0; font-size: 23px; }
-    .model-panel p { color: var(--muted); }
-    .process-svg { width: 100%; height: auto; display: block; margin: 10px auto 0; }
-
-    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
-    .compare-box { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
-    .compare-box.featured { background: var(--forest); color: white; border-color: var(--forest); }
-    .compare-box h3 { margin: 0 0 15px; color: var(--forest); font-size: 23px; }
-    .compare-box.featured h3 { color: white; }
-    .compare-box ul { padding-left: 20px; margin: 0; }
-    .compare-box li { margin: 10px 0; color: var(--muted); }
-    .compare-box.featured li { color: rgba(255,255,255,.84); }
-
-    .survey-section { background: #eef3ec; }
-    .form-shell {
-      padding: clamp(20px, 4vw, 38px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: white;
-      box-shadow: var(--shadow);
-    }
-    .location-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 24px; }
-    .field label { display: block; margin-bottom: 7px; color: var(--forest); font-size: 13px; font-weight: 800; }
-    .field input {
-      width: 100%;
-      min-height: 46px;
-      border: 1px solid #cfdbd1;
-      border-radius: 10px;
-      padding: 10px 13px;
-      outline: none;
-      background: #fcfdfb;
-      color: var(--ink);
-    }
-    .field input:focus { border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(109,146,118,.14); }
-    .question {
-      padding: 21px;
-      margin: 15px 0;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fcfdfb;
-    }
-    .question legend, .question-title { display: block; width: 100%; margin: 0 0 14px; color: var(--forest); font-weight: 850; }
-    fieldset.question { min-width: 0; }
-    .options { display: flex; flex-wrap: wrap; gap: 10px 18px; }
-    .option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #53685d;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    input[type="radio"] { width: 17px; height: 17px; accent-color: var(--forest-2); }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
-    .result {
-      display: none;
-      margin-top: 24px;
-      padding: 25px;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: #f2f6f0;
-    }
-    .result.show { display: block; }
-    .result h3 { margin: 0 0 8px; color: var(--forest); font-size: 23px; }
-    .result p { color: #53685d; }
-    .score-line { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 15px 0; }
-    .score-number { color: var(--forest); font-size: 34px; font-weight: 900; letter-spacing: -.04em; }
-    .status-pill { display: inline-flex; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 850; background: #e0eadf; color: var(--forest); }
-    .status-pill.medium { background: #f6edd8; color: #795d20; }
-    .status-pill.high { background: #f5e4df; color: #8e4635; }
-    .detail-list { margin: 14px 0 0; padding-left: 20px; color: #53685d; }
-    .detail-list li { margin: 8px 0; }
-    .disclaimer { margin: 20px 0 0; color: var(--muted); font-size: 13px; }
-
-    .quiz-section { background: var(--cream); }
-    .quiz-option { display: flex; align-items: flex-start; gap: 9px; margin: 9px 0; color: #53685d; font-size: 14px; cursor: pointer; }
-    .quiz-question-number { display: inline-grid; place-items: center; width: 29px; height: 29px; margin-right: 7px; border-radius: 50%; color: var(--forest); background: var(--sage); font-size: 12px; font-weight: 900; vertical-align: middle; }
-    .quiz-review { padding: 15px 0; border-top: 1px solid #d8e4d9; }
-    .quiz-review strong { color: var(--forest); }
-    .correct-text { color: #277248; font-weight: 850; }
-    .wrong-text { color: #a34e3b; font-weight: 850; }
-
-    .gallery-section { background: #eef3ec; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
-    .gallery-item { overflow: hidden; border-radius: 16px; background: white; border: 1px solid var(--line); }
-    .gallery-item img { height: 210px; object-fit: cover; transition: transform .45s ease; }
-    .gallery-item:hover img { transform: scale(1.04); }
-    .gallery-caption { padding: 13px 15px; color: var(--forest); font-size: 13px; font-weight: 800; }
-
-    footer { padding: 38px 0; color: #dbe8dc; background: #14372f; }
-    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    footer strong { color: white; font-size: 18px; }
-    footer p { margin: 5px 0 0; color: #bdcec1; font-size: 13px; }
-    .back-top { color: #e4d3aa; font-size: 13px; font-weight: 800; text-decoration: none; }
-
-    @media (max-width: 900px) {
-      .nav-wrap { align-items: flex-start; flex-direction: column; gap: 7px; padding: 13px 0 10px; }
-      .nav-links { width: 100%; padding-bottom: 3px; }
-      .hero { min-height: 560px; }
-      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
-      .image-frame img { height: 330px; }
-      .cards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
-    @media (max-width: 620px) {
-      .container { width: min(100% - 28px, 1160px); }
-      .hero { min-height: 540px; background-position: 58% center; }
-      .hero-content { padding: 70px 0 75px; }
-      section { padding: 66px 0; }
-      .cards-grid, .comparison, .location-grid, .gallery-grid { grid-template-columns: 1fr; }
-      .image-card img { height: 205px; }
-      .gallery-item img { height: 230px; }
-      .image-frame img { height: 260px; }
-      .question { padding: 17px; }
-      .options { flex-direction: column; gap: 11px; }
-      .form-actions .button { width: 100%; }
-      .footer-content { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sünger Şehir: yağmur suyunu toplama, süzme ve yeniden kullanma yaklaşımı.">
+<title>Sünger Şehir | Yağmur Suyunu Değere Dönüştür</title>
+<style>
+:root{--bg:#f3f6f1;--panel:#e8f0e8;--green:#718f78;--dark:#496b55;--deep:#344e41;--muted:#718176;--gold:#b58b43;--border:#d5e1d7;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--deep);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(243,246,241,.97);border-bottom:1px solid var(--border)}
+.navbar{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:22px;font-weight:800;color:var(--dark);white-space:nowrap}.logo span{color:var(--gold)}
+nav{display:flex;gap:15px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:12px;font-weight:700}nav a:hover{color:var(--gold)}
+section{max-width:1160px;margin:auto;padding:68px 22px;scroll-margin-top:80px}
+.hero{max-width:none;min-height:510px;padding:75px max(22px,calc((100% - 1116px)/2));display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(31,52,40,.88),rgba(31,52,40,.26)),url('https://commons.wikimedia.org/wiki/Special:FilePath/7sigma_RainGarden64.JPG?width=1600');background-size:cover;background-position:center}
+.hero-content{max-width:660px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:12px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.1;margin-bottom:20px}.hero p{font-size:17px;color:#f0f3ef;max-width:590px;margin-bottom:26px}
+.btn{display:inline-block;background:var(--gold);color:white;padding:12px 21px;border-radius:7px;font-weight:700;border:0;cursor:pointer}.btn:hover{filter:brightness(.92)}
+.heading{max-width:760px;margin-bottom:30px}.heading h2{font-size:clamp(27px,4vw,39px);line-height:1.2;margin-bottom:12px}.heading p{color:var(--muted)}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}.about p{margin:0 0 14px;color:#596b5e}
+.photo{width:100%;height:310px;object-fit:cover;border-radius:12px;background:var(--panel)}
+.note{margin-top:20px;padding:18px 20px;background:var(--panel);border-left:4px solid var(--green);border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 5px 18px rgba(52,78,65,.05)}
+.card img{width:100%;height:205px;object-fit:cover;background:var(--panel)}
+.card-body{padding:19px}.card h3{font-size:19px;color:var(--dark);margin:5px 0 8px}.card p{font-size:14px;color:var(--muted)}
+.kicker{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.process{margin-top:26px;padding:23px;background:var(--panel);border-radius:10px;color:#596b5e}.process h3{color:var(--dark);margin-bottom:8px}
+.comparison{max-width:none;background:var(--panel)}.comparison>div{max-width:1160px;margin:auto}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare article{background:white;border:1px solid var(--border);padding:24px;border-radius:11px}
+.compare h3{color:var(--dark);margin-bottom:12px}.compare ul{padding-left:20px;color:#596b5e}.compare li{margin:8px 0}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:26px;margin-top:22px}
+.question{padding:18px 0;border-bottom:1px solid var(--border)}.question:last-of-type{border-bottom:0}
+.question h3{font-size:16px;margin-bottom:12px}
+.options{display:flex;flex-wrap:wrap;gap:10px}
+.option{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--border);border-radius:7px;background:#fafcf9;cursor:pointer;font-size:14px}
+.option:has(input:checked){border-color:var(--green);background:var(--panel)}
+.option input{accent-color:var(--dark)}
+.action{margin-top:20px;padding:12px 20px;border:0;border-radius:7px;background:var(--dark);color:white;font-weight:700;font-size:15px;cursor:pointer}
+.action:hover{background:var(--deep)}
+.result{display:none;margin-top:20px;padding:20px;background:var(--panel);border-left:4px solid var(--green);border-radius:8px}
+.result h3{color:var(--dark);margin-bottom:7px}.result p{margin-top:7px;color:#52665a}
+.review-item{padding:13px 0;border-bottom:1px solid var(--border)}.review-item:last-child{border-bottom:0}
+.impact{max-width:none;background:var(--deep);color:white}.impact>div{max-width:1160px;margin:auto;padding:65px 22px}
+.impact p{color:#dce8de;max-width:850px}.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
+.impact-grid article{border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:18px}.impact-grid h3{color:#e3c58b;margin-bottom:5px}
+footer{background:#263b30;color:#dce8de;text-align:center;padding:27px 18px;font-size:13px}footer strong{color:white}
+@media(max-width:800px){.navbar{flex-direction:column;gap:9px}nav{justify-content:center;gap:10px}nav a{font-size:11px}.about,.cards,.compare,.impact-grid{grid-template-columns:1fr}.hero{min-height:450px}.hero p{font-size:15px}section{padding:52px 18px}.panel{padding:18px 14px}.photo{height:250px}}
+</style>
 </head>
 <body>
-  <header class="site-header" id="anasayfa">
-    <div class="container nav-wrap">
-      <a class="brand" href="#anasayfa" aria-label="Sünger Şehir ana sayfa">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8C9.1 7 5.2 10.5 5.2 14.5a6.8 6.8 0 0 0 13.6 0C18.8 10.5 14.9 7 12 2.8Z" fill="#6d9276"/><path d="M8.6 15.2c.2 1.7 1.4 2.8 3 3.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </span>
-        <span>SÜNGER ŞEHİR</span>
-      </a>
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="#anasayfa">Ana Sayfa</a>
-        <a href="#proje">Proje Hakkında</a>
-        <a href="#nasil-calisir">Nasıl Çalışır?</a>
-        <a href="#karsilastirma">Karşılaştırma</a>
-        <a href="#anket">Risk Anketi</a>
-        <a href="#test">Bilgi Testi</a>
-        <a href="#galeri">Galeri</a>
-      </nav>
-    </div>
-  </header>
+<header><div class="navbar">
+<a class="logo" href="#anasayfa">SÜNGER <span>ŞEHİR</span></a>
+<nav aria-label="Ana menü">
+<a href="#anasayfa">Ana Sayfa</a><a href="#proje">Proje</a><a href="#calisma">Nasıl Çalışır?</a><a href="#karsilastirma">Karşılaştırma</a><a href="#anket">Risk Anketi</a><a href="#test">Bilgi Testi</a><a href="#galeri">Galeri</a>
+</nav></div></header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">Sürdürülebilir şehirler için yeni bir yaklaşım</div>
-          <h1>Yağmur Suyunu Şehrin Gücüne Dönüştür.</h1>
-          <p>Sünger Şehir yaklaşımı, yağmur suyunun şehir yüzeylerinden hızla uzaklaşması yerine toprağa sızmasını, depolanmasını ve yeniden kullanılmasını amaçlar.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#proje">Projeyi Keşfet <span aria-hidden="true">→</span></a>
-            <a class="button" href="#anket">Mahalleni Değerlendir</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<main>
+<div class="hero" id="anasayfa"><div class="hero-content">
+<div class="eyebrow">Sürdürülebilir şehirler için yeni bir yaklaşım</div>
+<h1>Yağmur Suyunu Şehrin Gücüne Dönüştür.</h1>
+<p>Sünger Şehir yaklaşımı, yağmur suyunun şehir yüzeylerinden hızla uzaklaşması yerine toprağa sızmasını, depolanmasını ve yeniden kullanılmasını amaçlar.</p>
+<a class="btn" href="#proje">Projeyi Keşfet</a>
+</div></div>
 
-    <section id="proje">
-      <div class="container intro-grid">
-        <div class="intro-copy">
-          <div class="section-kicker">Proje hakkında</div>
-          <h2 style="color:var(--forest);font-size:clamp(29px,4.5vw,46px);line-height:1.13;letter-spacing:-.035em;margin:10px 0 14px;">Şehirler Yağmur Suyunu Nasıl Yönetebilir?</h2>
-          <p class="lead">Sünger Şehir, doğanın suyu emme ve depolama özelliklerinden yararlanarak şehirlerin yağışlara karşı daha dirençli olmasını hedefleyen bir şehir planlama yaklaşımıdır.</p>
-          <p>Geleneksel şehirlerde beton, asfalt ve diğer geçirimsiz yüzeyler yağmur suyunun toprağa ulaşmasını zorlaştırır. Yağış sırasında yüzeyde biriken su, altyapının kapasitesini aşarak su baskınlarına ve taşkınlara neden olabilir.</p>
-          <p>Sünger Şehir yaklaşımında ise yağmur bahçeleri, geçirgen kaldırımlar, yeşil alanlar ve yağmur suyu depoları gibi uygulamalar kullanılır. Böylece suyun bir bölümü toprağa geçer, bir bölümü depolanır ve ihtiyaç duyulduğunda yeniden kullanılabilir.</p>
-          <div class="inline-note"><strong>Temel amaç:</strong> Yağmur suyunu yalnızca uzaklaştırılması gereken bir sorun olarak değil, korunması ve değerlendirilebilmesi gereken bir kaynak olarak ele almak.</div>
-        </div>
-        <div class="image-frame">
-          <img src="https://uploads.diariodopara.com.br/imagens/2026/06/ChatGPT-Image-2-de-jun.-de-2026-17_00_17-1000x667.png" alt="Şehir içinde yağmur suyunu tutan bitkili yağmur bahçesi" loading="lazy">
-        </div>
-      </div>
-    </section>
+<section id="proje">
+<div class="heading"><div class="eyebrow">Proje hakkında</div><h2>Şehirler Yağmur Suyunu Nasıl Yönetebilir?</h2><p>Sünger Şehir, doğanın suyu emme ve depolama özelliklerinden yararlanarak şehirlerin yağışlara karşı daha dirençli olmasını hedefleyen bir şehir planlama yaklaşımıdır.</p></div>
+<div class="about"><div>
+<p>Geleneksel şehirlerde beton, asfalt ve diğer geçirimsiz yüzeyler yağmur suyunun toprağa ulaşmasını zorlaştırır. Yağış sırasında yüzeyde biriken su, altyapının kapasitesini aşarak su baskınlarına ve taşkınlara neden olabilir.</p>
+<p>Sünger Şehir yaklaşımında yağmur bahçeleri, geçirgen kaldırımlar, yeşil alanlar ve yağmur suyu depoları gibi uygulamalar kullanılır. Böylece suyun bir bölümü toprağa geçer, bir bölümü depolanır ve ihtiyaç duyulduğunda yeniden kullanılabilir.</p>
+<p>Bu proje, suyun şehir içinde daha verimli yönetilmesini sağlayan basit bir model üzerinden Sünger Şehir sisteminin çalışma mantığını anlatmayı amaçlamaktadır.</p>
+<div class="note"><strong>Temel amaç:</strong> Yağmur suyunu yalnızca uzaklaştırılması gereken bir sorun olarak değil, korunması ve değerlendirilebilmesi gereken bir kaynak olarak ele almak.</div>
+</div>
+<img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_garden_overview.jpg?width=1100" alt="Yeşil ve doğal bir alan" loading="lazy"></div>
+</section>
 
-    <section class="how-section" id="nasil-calisir">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Sistemin çalışma prensibi</div>
-          <h2>Sünger Şehir Nasıl Çalışır?</h2>
-          <p>Yağmur suyu, farklı yüzeyler ve depolama alanları kullanılarak şehir içerisinde tutulur ve kontrollü biçimde değerlendirilir.</p>
-        </div>
-        <div class="cards-grid">
-          <article class="image-card">
-            <img src="https://static.mywebsites360.com/a2ac57741a744960abb87e6707b0fc07/i/adc950e12784430e89c41dae54a43b9b/1/4SoifmQpDrHbZJ6W5XJrp/Permeable%20paving%20system%20allowing%20rainwater%20to%20filter%20through%20to%20the%20ground%2C%20reducing%20runoff" alt="Yağmur suyunun zeminden geçmesini sağlayan geçirgen kaldırım" loading="lazy">
-            <div class="image-card-body">
-              <div class="step-label">01 / SUYUN TOPLANMASI</div>
-              <h3>Geçirgen Zeminler</h3>
-              <p>Özel yapılı zeminler, yağmur suyunun yüzeyde birikmesini azaltır. Suyun zemin boşluklarından alt katmanlara geçmesine yardımcı olur.</p>
-            </div>
-          </article>
-          <article class="image-card">
-            <img src="https://uploads.diariodopara.com.br/imagens/2026/06/ChatGPT-Image-2-de-jun.-de-2026-17_00_17-1000x667.png" alt="Bitkilerle tasarlanmış yağmur bahçesi" loading="lazy">
-            <div class="image-card-body">
-              <div class="step-label">02 / SUYUN SÜZÜLMESİ</div>
-              <h3>Yağmur Bahçeleri</h3>
-              <p>Bitkiler ve uygun toprak katmanları sayesinde yağmur suyu tutulur, süzülür ve toprağa daha kontrollü biçimde aktarılır.</p>
-            </div>
-          </article>
-          <article class="image-card">
-            <img src="https://www.graf.info/fileadmin/Files_All_General/References/E-Center-Offenburg_Einbau_Tank2.jpg" alt="Yağmur suyunu depolamak için kullanılan yer altı su tankı" loading="lazy">
-            <div class="image-card-body">
-              <div class="step-label">03 / SUYUN DEPOLANMASI</div>
-              <h3>Yağmur Suyu Depoları</h3>
-              <p>Toplanan su depolarda biriktirilerek bahçe sulama ve uygun diğer kullanım alanlarında değerlendirilebilir.</p>
-            </div>
-          </article>
-        </div>
+<section id="calisma">
+<div class="heading"><div class="eyebrow">Sistemin çalışma prensibi</div><h2>Sünger Şehir Nasıl Çalışır?</h2><p>Yağmur suyu, farklı yüzeyler ve depolama alanları kullanılarak şehir içerisinde tutulur ve kontrollü biçimde değerlendirilir.</p></div>
+<div class="cards">
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Permeable_Pavement_(15456488240).jpg?width=1000" alt="Taş döşeli zemin" loading="lazy"><div class="card-body"><div class="kicker">01 / SUYUN TOPLANMASI</div><h3>Geçirgen Zeminler</h3><p>Özel yapılı zeminler, yağmur suyunun yüzeyde birikmesini azaltır. Suyun zemin boşluklarından alt katmanlara geçmesine yardımcı olur.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/BDEER_VillagePondPklot_RainGardensAndPorousPvmnt.jpg?width=1000" alt="Bitkiler ve yeşil alan" loading="lazy"><div class="card-body"><div class="kicker">02 / SUYUN SÜZÜLMESİ</div><h3>Yağmur Bahçeleri</h3><p>Bitkiler ve uygun toprak katmanları sayesinde yağmur suyu tutulur, süzülür ve toprağa daha kontrollü biçimde aktarılır.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Container_used_for_a_rain_water_harvester.jpg?width=1000" alt="Su altyapısı ve depolama" loading="lazy"><div class="card-body"><div class="kicker">03 / SUYUN DEPOLANMASI</div><h3>Yağmur Suyu Depoları</h3><p>Toplanan su depolarda biriktirilerek bahçe sulama ve uygun diğer kullanım alanlarında değerlendirilebilir.</p></div></article>
+</div>
+<div class="process"><h3>Projemizdeki Modelin Çalışma Mantığı</h3><p>Oluşturduğumuz modelde şehir yüzeyine düşen suyun alt katmanlara geçmesi hedeflenmektedir. Üst bölümdeki sünger ve geçirgen yüzey, suyun hareketini temsil eder. Alt bölümde bulunan çakıl ve taş katmanları suyun süzülmesine yardımcı olur. Bu katmanların altında yer alan depo, süzülen suyun biriktirilmesini temsil eder. Depolanan su, bir boru yardımıyla seraya aktarılabilecek şekilde tasarlanmıştır. Böylece yağmur suyunun yeniden kullanılması gösterilmektedir.</p></div>
+</section>
 
-        <div class="model-panel">
-          <h3>Projemizdeki Modelin Çalışma Mantığı</h3>
-          <p>Oluşturduğumuz modelde şehir yüzeyine düşen suyun alt katmanlara geçmesi hedeflenmektedir. Üst bölümdeki sünger ve geçirgen yüzey, suyun hareketini temsil eder. Alt bölümde bulunan çakıl ve taş katmanları suyun süzülmesine yardımcı olur. Bu katmanların altında yer alan depo, süzülen suyun biriktirilmesini temsil eder. Depolanan su, bir boru yardımıyla seraya aktarılabilecek şekilde tasarlanmıştır.</p>
-          <svg class="process-svg" viewBox="0 0 960 250" role="img" aria-label="Yağmur suyunun geçirgen zeminden süzülerek depoya ve sulama alanına ulaşmasını gösteren şema">
-            <defs>
-              <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 z" fill="#6d9276"/></marker>
-            </defs>
-            <rect x="18" y="45" width="205" height="145" rx="18" fill="#edf3e9" stroke="#cbd9cb"/>
-            <rect x="263" y="45" width="205" height="145" rx="18" fill="#edf3e9" stroke="#cbd9cb"/>
-            <rect x="508" y="45" width="205" height="145" rx="18" fill="#edf3e9" stroke="#cbd9cb"/>
-            <rect x="753" y="45" width="189" height="145" rx="18" fill="#edf3e9" stroke="#cbd9cb"/>
-            <g fill="#245749" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
-              <text x="120" y="78">YAĞMUR</text><text x="365" y="78">GEÇİRGEN ZEMİN</text><text x="610" y="78">FİLTRE + DEPO</text><text x="847" y="78">YENİDEN KULLANIM</text>
-            </g>
-            <g stroke="#6d9276" stroke-width="4" stroke-linecap="round" fill="none">
-              <path d="M
+<div class="comparison" id="karsilastirma"><div><section>
+<div class="heading"><div class="eyebrow">İki farklı şehir yaklaşımı</div><h2>Geleneksel Şehir ve Sünger Şehir</h2><p>Yağmur suyunun yönetilme biçimi, iki şehir yaklaşımı arasındaki temel farkı oluşturur.</p></div>
+<div class="compare">
+<article><h3>Geleneksel Şehir</h3><ul><li>Beton ve asfalt gibi geçirimsiz yüzeyler yaygındır.</li><li>Yağmur suyunun büyük bölümü yüzeyden akarak uzaklaşır.</li><li>Yoğun yağışlarda altyapı üzerinde baskı oluşabilir.</li><li>Yağmur suyunun yeniden kullanımı sınırlı kalabilir.</li><li>Yüzeyde su birikmesi ve taşkın riski artabilir.</li></ul></article>
+<article><h3>Sünger Şehir</h3><ul><li>Geçirgen yüzeyler ve yeşil alanlar kullanılır.</li><li>Yağmur suyunun toprağa sızması desteklenir.</li><li>Su depolanarak kontrollü biçimde yönetilebilir.</li><li>Yağmur suyu uygun alanlarda yeniden kullanılabilir.</li><li>Yüzey akışının azaltılması hedeflenir.</li></ul></article>
+</div></section></div></div>
+
+<section id="anket">
+<div class="heading"><div class="eyebrow">Mahalleni değerlendir</div><h2>Mahallemde Sel Riski Ne Düzeyde?</h2><p>Aşağıdaki soruları yaşadığın çevreyi düşünerek yanıtla. Bu anket genel farkındalık oluşturmak amacıyla hazırlanmıştır. Resmî bir afet veya mühendislik risk analizi değildir.</p></div>
+<div class="panel" id="surveyPanel">
+<div class="question"><h3>1. Yoğun yağışlarda sokaklarda veya caddelerde su birikiyor mu?</h3><div class="options"><label class="option"><input type="radio" name="q1" value="evet"> Evet</label><label class="option"><input type="radio" name="q1" value="hayir"> Hayır</label><label class="option"><input type="radio" name="q1" value="bilmiyorum"> Bilmiyorum</label></div></div>
+<div class="question"><h3>2. Mahallende yağmur suyunun akışını engelleyebilecek tıkanmış giderler görüyor musun?</h3><div class="options"><label class="option"><input type="radio" name="q2" value="evet"> Evet</label><label class="option"><input type="radio" name="q2" value="hayir"> Hayır</label><label class="option"><input type="radio" name="q2" value="bilmiyorum"> Bilmiyorum</label></div></div>
+<div class="question"><h3>3. Mahallende yeşil alanlar ve yağmur suyunun toprağa sızabileceği açık alanlar yeterli mi?</h3><div class="options"><label class="option"><input type="radio" name="q3" value="evet"> Evet</label><label class="option"><input type="radio" name="q3" value="hayir"> Hayır</label><label class="option"><input type="radio" name="q3" value="bilmiyorum"> Bilmiyorum</label></div></div>
+<div class="question"><h3>4. Daha önce yaşadığın bölgede yoğun yağış nedeniyle su baskını yaşandı mı?</h3><div class="options"><label class="option"><input type="radio" name="q4" value="evet"> Evet</label><label class="option"><input type="radio" name="q4" value="hayir"> Hayır</label><label class="option"><input type="radio" name="q4" value="bilmiyorum"> Bilmiyorum</label></div></div>
+<button class="action" id="surveyButton" type="button">Değerlendirmeyi Göster</button>
+<div class="result" id="surveyResult" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="test">
+<div class="heading"><div class="eyebrow">Bilgini ölç</div><h2>Sünger Şehir Bilgi Testi</h2><p>Sünger Şehir yaklaşımını ne kadar öğrendiğini görmek için beş soruluk testi tamamla. Test sonunda doğru ve yanlış yanıtlarını açıklamalarıyla birlikte görebilirsin.</p></div>
+<div class="panel" id="quizPanel">
+<div class="question"><h3>1. Sünger Şehir yaklaşımının temel amacı nedir?</h3><div class="options"><label class="option"><input type="radio" name="t1" value="a"> Yağmur suyunu mümkün olduğunca hızlı uzaklaştırmak</label><label class="option"><input type="radio" name="t1" value="b"> Yağmur suyunu tutmak, süzmek ve yeniden değerlendirmek</label><label class="option"><input type="radio" name="t1" value="c"> Şehirlerde beton yüzeyleri artırmak</label></div></div>
+<div class="question"><h3>2. Geçirgen zeminlerin en önemli işlevi nedir?</h3><div class="options"><label class="option"><input type="radio" name="t2" value="a"> Suyun zeminden geçerek alt katmanlara ulaşmasını sağlamak</label><label class="option"><input type="radio" name="t2" value="b"> Yağmur suyunun buharlaşmasını hızlandırmak</label><label class="option"><input type="radio" name="t2" value="c"> Suyun yüzeyde birikmesini sağlamak</label></div></div>
+<div class="question"><h3>3. Yağmur suyu depolarında biriktirilen su nerelerde kullanılabilir?</h3><div class="options"><label class="option"><input type="radio" name="t3" value="a"> Yalnızca içme suyu olarak</label><label class="option"><input type="radio" name="t3" value="b"> Hiçbir alanda kullanılamaz</label><label class="option"><input type="radio" name="t3" value="c"> Uygun koşullarda bahçe ve bitki sulamasında</label></div></div>
+<div class="question"><h3>4. Beton ve asfalt gibi geçirimsiz yüzeylerin yaygın olması hangi duruma yol açabilir?</h3><div class="options"><label class="option"><input type="radio" name="t4" value="a"> Suyun toprağa daha kolay sızmasına</label><label class="option"><input type="radio" name="t4" value="b"> Yüzey akışının ve su birikmesi riskinin artmasına</label><label class="option"><input type="radio" name="t4" value="c"> Yağış miktarının azalmasına</label></div></div>
+<div class="question"><h3>5. Sünger Şehir uygulamaları hangi konuda fayda sağlamayı hedefler?</h3><div class="options"><label class="option"><input type="radio" name="t5" value="a"> Şehirlerdeki yeşil alanları azaltmak</label><label class="option"><input type="radio" name="t5" value="b"> Yağmur suyunun tamamını kanalizasyona yönlendirmek</label><label class="option"><input type="radio" name="t5" value="c"> Yağmur suyunu daha verimli yönetmek ve taşkın etkilerini azaltmak</label></div></div>
+<button class="action" id="quizButton" type="button">Testi Değerlendir</button>
+<div class="result" id="quizResult" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="galeri">
+<div class="heading"><div class="eyebrow">Uygulamalardan örnekler</div><h2>Sünger Şehir Uygulamaları</h2><p>Yağmur suyu yönetimi, yeşil alan ve kentsel su döngüsüyle ilişkili fotoğraf örnekleri.</p></div>
+<div class="cards">
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/BDEER_VillagePondPklot_RainGardensAndPorousPvmnt.jpg?width=1000" alt="Bitkilerle düzenlenmiş yeşil alan" loading="lazy"><div class="card-body"><h3>Yeşil Alanlar</h3><p>Bitkiler ve geçirgen toprak, yağmur suyunun tutulmasına yardımcı olabilir.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Permeable_Pavement_(15456488240).jpg?width=1000" alt="Taş ve zemin dokusu" loading="lazy"><div class="card-body"><h3>Geçirgen Yüzeyler</h3><p>Uygun zemin tasarımları yüzey akışını azaltmaya yardımcı olur.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_barrel.jpg?width=900" alt="Yağmur damlaları ve su" loading="lazy"><div class="card-body"><h3>Yağmur Suyu</h3><p>Yağışın toplanması ve uygun biçimde değerlendirilmesi su kaynaklarını destekler.</p></div></article>
+</div>
+</section>
+
+<div class="impact"><div>
+<div class="eyebrow">Geleceğin şehirleri</div><h2>Suya Karşı Değil, Suyla Birlikte Yaşayan Şehirler</h2>
+<p>Sünger Şehir yaklaşımı, şehirlerin doğal su döngüsüne uyum sağlamasını hedefler. Yağmur suyunun doğru alanlarda tutulması, süzülmesi ve depolanması; su kaynaklarının korunmasına katkı sağlayabilir ve yoğun yağışların olumsuz etkilerini azaltmaya yardımcı olabilir.</p>
+<div class="impact-grid"><article><h3>Su Yönetimi</h3><p>Yağmur suyunun toplanması ve yeniden kullanılması desteklenir.</p></article><article><h3>Doğal Alanlar</h3><p>Yeşil alanların ve toprağın suyu emme kapasitesinin korunması hedeflenir.</p></article><article><h3>Dirençli Şehirler</h3><p>Yoğun yağışların oluşturabileceği risklerin azaltılmasına katkı sağlanır.</p></article></div>
+</div></div>
+</main>
+
+<footer>
+<p><strong>SÜNGER ŞEHİR</strong></p>
+<p>Yağmur suyunu koru, geleceği dönüştür.</p>
+<p>Farkındalık ve sürdürülebilir şehirler için hazırlanmıştır.</p>
+<p style="margin-top:12px;font-size:11px">
+Görsel kaynakları:
+<a href="https://commons.wikimedia.org/wiki/File:7sigma_RainGarden64.JPG" target="_blank" rel="noopener">Yağmur bahçesi</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Permeable_Pavement_(15456488240).jpg" target="_blank" rel="noopener">Geçirgen zemin</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Container_used_for_a_rain_water_harvester.jpg" target="_blank" rel="noopener">Yağmur suyu toplama</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Rain_barrel.jpg" target="_blank" rel="noopener">Yağmur suyu deposu</a>
+</p>
+</footer>
+
+<script>
+/* Resim yüklenemezse kırık ikon bırakma; kartın görsel alanını gizle. */
+document.addEventListener("error", function (event) {
+  if (event.target && event.target.tagName === "IMG") {
+    event.target.style.display = "none";
+  }
+}, true);
+
+(function () {
+  "use strict";
+
+  function showResult(element, html) {
+    element.innerHTML = html;
+    element.style.display = "block";
+    element.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+
+  function evaluateSurvey() {
+    const result = document.getElementById("surveyResult");
+    let riskIndicators = 0, yes = 0, no = 0, unknown = 0;
+
+    for (let i = 1; i <= 4; i++) {
+      const selected = document.querySelector('input[name="q' + i + '"]:checked');
+      if (!selected) {
+        showResult(result, "<h3>Anket tamamlanmadı.</h3><p>Lütfen dört sorunun tamamını yanıtla. Eksik yanıtların var.</p>");
+        return;
+      }
+
+      if (selected.value === "evet") yes++;
+      else if (selected.value === "hayir") no++;
+      else unknown++;
+
+      /* İlk, ikinci ve dördüncü soruda EVET olumsuz gösterge.
+         Üçüncü soruda ise yeşil alanların yeterli olması olumlu göstergedir;
+         bu nedenle HAYIR olumsuz gösterge olarak sayılır. */
+      if (i === 3) {
+        if (selected.value === "hayir") riskIndicators++;
+      } else {
+        if (selected.value === "evet") riskIndicators++;
+      }
+    }
+
+    let title, explanation, advice;
+    if (unknown >= 2) {
+      title = "Yeterli bilgi bulunmuyor";
+      explanation = "Yanıtlarının en az ikisi hakkın
