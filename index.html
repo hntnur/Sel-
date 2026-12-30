@@ -5,74 +5,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahallem Ne Kadar Riskli?</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
-  background: #edf5f1;
+  background: #eaf4ee;
   margin: 0;
-  color: #203b32;
-}
-header {
-  background: #176b50;
-  color: white;
-  padding: 28px 18px;
-  text-align: center;
-}
-main {
-  max-width: 650px;
-  margin: 25px auto;
   padding: 20px;
+  color: #263b32;
 }
-.card {
+.container {
+  max-width: 600px;
+  margin: auto;
   background: white;
-  padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #0001;
 }
-label {
-  display: block;
-  margin-top: 18px;
-  font-weight: bold;
-}
-input, select, button {
-  box-sizing: border-box;
+h1 { color: #24734d; text-align: center; }
+h2 { color: #24734d; }
+label { display: block; margin-top: 16px; font-weight: bold; }
+input, select {
   width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 1px solid #cbd9d1;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #bbb;
   border-radius: 8px;
-  font-size: 16px;
+  box-sizing: border-box;
 }
+.question {
+  background: #f2f8f4;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 14px;
+}
+.question label { margin: 8px 0; font-weight: normal; }
+.question input { width: auto; }
 button {
-  background: #176b50;
-  color: white;
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
   border: 0;
-  margin-top: 24px;
+  border-radius: 9px;
+  background: #24734d;
+  color: white;
+  font-size: 17px;
   font-weight: bold;
 }
-#sonuc {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 10px;
+#result {
   display: none;
-  background: #e4f2e9;
+  margin-top: 22px;
+  padding: 18px;
+  background: #eef7f0;
+  border-radius: 12px;
 }
+li { margin-bottom: 10px; }
+.note { font-size: 13px; color: #555; }
 </style>
 </head>
+
 <body>
+<div class="container">
 
-<header>
-<h1>🌧️ Mahallem Ne Kadar Riskli?</h1>
-<p>Mahalleni değerlendir, sel riskini tanı.</p>
-</header>
-
-<main>
-<div class="card">
-<h2>Mahalle değerlendirmesi</h2>
-<p>Mahallen hakkında aşağıdaki soruları yanıtla.</p>
+<h1>Mahallem Ne Kadar Riskli?</h1>
+<p>Mahallendeki sel riskini basit sorularla değerlendir ve çözüm önerilerini keşfet.</p>
 
 <label>İl</label>
-<input id="il" placeholder="Örneğin Amasya">
+<input id="il" placeholder="İlini yaz">
 
 <label>İlçe</label>
 <input id="ilce" placeholder="İlçeni yaz">
@@ -80,77 +79,105 @@ button {
 <label>Mahalle</label>
 <input id="mahalle" placeholder="Mahalleni yaz">
 
-<label>Yoğun yağışta sokaklarda su birikiyor mu?</label>
-<select id="s1">
-<option value="0">Hayır</option>
-<option value="1">Bazen</option>
-<option value="2">Evet</option>
-</select>
+<h2>Sel Riski Soruları</h2>
 
-<label>Mahallende yeşil alan az mı?</label>
-<select id="s2">
-<option value="0">Hayır</option>
-<option value="1">Biraz</option>
-<option value="2">Evet</option>
-</select>
+<div class="question">
+Yoğun yağışta sokaklarda su birikiyor mu?
+<label><input type="radio" name="q1" value="1"> Evet</label>
+<label><input type="radio" name="q1" value="0"> Hayır</label>
+</div>
 
-<label>Yağmur suyu giderleri yetersiz mi?</label>
-<select id="s3">
-<option value="0">Hayır</option>
-<option value="1">Bilmiyorum</option>
-<option value="2">Evet</option>
-</select>
+<div class="question">
+Mahallende yeşil alan az mı?
+<label><input type="radio" name="q2" value="1"> Evet</label>
+<label><input type="radio" name="q2" value="0"> Hayır</label>
+</div>
 
-<label>Mahallende geçmişte su baskını yaşandı mı?</label>
-<select id="s4">
-<option value="0">Hayır</option>
-<option value="1">Bilmiyorum</option>
-<option value="2">Evet</option>
-</select>
+<div class="question">
+Yağmur suyu giderleri yetersiz mi?
+<label><input type="radio" name="q3" value="1"> Evet</label>
+<label><input type="radio" name="q3" value="0"> Hayır</label>
+</div>
+
+<div class="question">
+Mahallende geçmişte su baskını yaşandı mı?
+<label><input type="radio" name="q4" value="1"> Evet</label>
+<label><input type="radio" name="q4" value="0"> Hayır</label>
+</div>
 
 <button onclick="degerlendir()">Mahallemi değerlendir</button>
 
-<div id="sonuc"></div>
+<div id="result"></div>
+
 </div>
-</main>
 
 <script>
 function degerlendir() {
- const il = document.getElementById("il").value.trim();
- const ilce = document.getElementById("ilce").value.trim();
- const mahalle = document.getElementById("mahalle").value.trim();
+  const il = document.getElementById("il").value.trim();
+  const ilce = document.getElementById("ilce").value.trim();
+  const mahalle = document.getElementById("mahalle").value.trim();
 
- if (!il || !ilce || !mahalle) {
-   alert("Lütfen il, ilçe ve mahalle bilgilerini gir.");
-   return;
- }
+  if (!il || !ilce || !mahalle) {
+    alert("Lütfen il, ilçe ve mahalle bilgilerini doldur.");
+    return;
+  }
 
- const puan =
-   Number(document.getElementById("s1").value) +
-   Number(document.getElementById("s2").value) +
-   Number(document.getElementById("s3").value) +
-   Number(document.getElementById("s4").value);
+  let puan = 0;
+  let cevaplar = [];
 
- let seviye = "Düşük";
- let oneriler = "Mahallendeki yeşil alanları ve yağmur suyu giderlerini korumak önemlidir.";
+  for (let i = 1; i <= 4; i++) {
+    const secim = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!secim) {
+      alert("Lütfen bütün soruları cevapla.");
+      return;
+    }
+    puan += Number(secim.value);
+    cevaplar.push(Number(secim.value));
+  }
 
- if (puan >= 3) seviye = "Orta";
- if (puan >= 6) seviye = "Yüksek";
+  let risk = "";
+  if (puan <= 1) {
+    risk = "Düşük";
+  } else if (puan <= 2) {
+    risk = "Orta";
+  } else {
+    risk = "Yüksek";
+  }
 
- if (puan >= 3) {
-   oneriler = "Geçirgen zeminler, yağmur bahçeleri ve yağmur suyu depoları değerlendirilebilir.";
- }
+  let oneriler = [];
 
- document.getElementById("sonuc").style.display = "block";
- document.getElementById("sonuc").innerHTML =
-   "<h3>Değerlendirme sonucu</h3>" +
-   "<b>" + il + " / " + ilce + " / " + mahalle + "</b>" +
-   "<p>Ön değerlendirme: " + seviye + "</p>" +
-   "<p>" + oneriler + "</p>" +
-   "<small>Bu sonuç yalnızca verilen yanıtlara dayalı örnek bir ön değerlendirmedir. Resmî sel riski ölçümü değildir.</small>";
+  if (cevaplar[0] === 1) {
+    oneriler.push("Geçirgen kaldırımlar ve suyu emebilen zeminler yapılabilir.");
+  }
+  if (cevaplar[1] === 1) {
+    oneriler.push("Yağmur bahçeleri ve yeşil alanlar artırılabilir.");
+  }
+  if (cevaplar[2] === 1) {
+    oneriler.push("Yağmur suyu, çakıl ve taş katmanlarından oluşan yer altı depolarında biriktirilebilir.");
+  }
+  if (cevaplar[3] === 1) {
+    oneriler.push("Su baskını yaşanan bölgelerde yağmur suyu toplama ve tahliye sistemleri geliştirilebilir.");
+  }
+
+  if (oneriler.length === 0) {
+    oneriler.push("Yeşil alanların korunması, geçirgen zeminlerin artırılması ve yağmur suyunun depolanması önerilir.");
+  }
+
+  oneriler.push("Depolanan yağmur suyu uygun filtreleme ve kontrol sonrasında seraların sulanmasında kullanılabilir.");
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML =
+    "<h2>Değerlendirme Sonucu</h2>" +
+    "<p><b>" + il + " / " + ilce + " / " + mahalle + "</b></p>" +
+    "<h2>Ön değerlendirme: " + risk + "</h2>" +
+    "<p>Verdiğin cevaplara göre " + puan + " olumlu risk göstergesi belirlendi.</p>" +
+    "<h2>Sünger Şehir Çözüm Önerileri</h2>" +
+    "<ul>" + oneriler.map(x => "<li>" + x + "</li>").join("") + "</ul>" +
+    "<p class='note'>Bu sonuç yalnızca verilen cevaplara dayalı örnek bir ön değerlendirmedir. Resmî veya bilimsel sel riski ölçümü değildir.</p>";
+
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 </script>
 
 </body>
 </html>
-
